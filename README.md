@@ -113,29 +113,7 @@ python app.py
 
 ---
 
-## Скриншоты интерфейса
 
-### Главная страница и карта городских зон
-
-<img width="1200" alt="Главная страница Рома Такси" src="screenshots/01-home.png" />
-
-### Каталог автопарка
-
-<img width="1200" alt="Каталог автопарка" src="screenshots/02-catalog.png" />
-
-### Карточка автомобиля и оформление заказа
-
-<img width="1200" alt="Заказ такси" src="screenshots/03-car-booking.png" />
-
-### Диспетчерская панель
-
-<img width="1200" alt="Диспетчерская панель" src="screenshots/04-admin-dashboard.png" />
-
-### Инспектор базы данных
-
-<img width="1200" alt="Инспектор базы данных" src="screenshots/05-database-inspector.png" />
-
----
 
 ## Диаграммы проектирования
 
