@@ -1,0 +1,146 @@
+{% extends "base.html" %}
+{% block title %}Автопарк и тарифы | Рома Такси{% endblock %}
+
+{% block content %}
+<section class="page-header">
+  <div class="container">
+    <h1 class="page-title">Автопарк таксопарка «Рома Такси»</h1>
+    <p class="section-desc">Проверка свободных слотов подачи, подбор по району города, классу авто и оснащению салона</p>
+  </div>
+</section>
+
+<div class="container catalog-layout">
+  <aside>
+    <form class="filter-panel" method="get" action="{{ url_for('catalog') }}">
+      <input type="hidden" name="category" value="{{ selected.category }}">
+
+      <div class="filter-group">
+        <div class="filter-group-title">Время поездки</div>
+        <div class="field">
+          <label for="f_date">Дата подачи</label>
+          <input class="input" id="f_date" type="date" name="trip_date" value="{{ selected.trip_date }}">
+        </div>
+        <div class="form-grid-2">
+          <div class="field">
+            <label for="f_time">Время</label>
+            <select class="select" id="f_time" name="start_time">
+              {% for slot in time_slots %}
+                <option value="{{ slot }}" {% if selected.start_time == slot %}selected{% endif %}>{{ slot }}</option>
+              {% endfor %}
+            </select>
+          </div>
+          <div class="field">
+            <label for="f_hours">Часов</label>
+            <select class="select" id="f_hours" name="hours">
+              {% for h in duration_choices %}
+                <option value="{{ h }}" {% if selected.hours == h %}selected{% endif %}>{{ h }} ч.</option>
+              {% endfor %}
+            </select>
+          </div>
+        </div>
+        {% if date_error %}
+          <div style="font-size:12px;color:var(--negative);">{{ date_error }}</div>
+        {% endif %}
+      </div>
+
+      <div class="filter-group">
+        <div class="filter-group-title">Зона и класс</div>
+        <div class="field">
+          <label for="f_zone">Район базирования</label>
+          <select class="select" id="f_zone" name="zone_id">
+            <option value="">Все районы</option>
+            {% for z in zones %}
+              <option value="{{ z.id }}" {% if selected.zone_id == z.id %}selected{% endif %}>{{ z.name }} (~{{ z.pickup_minutes }} мин)</option>
+            {% endfor %}
+          </select>
+        </div>
+        <div class="field">
+          <label for="f_class">Класс автомобиля</label>
+          <select class="select" id="f_class" name="car_class_id">
+            <option value="">Любой класс</option>
+            {% for cc in car_classes %}
+              <option value="{{ cc.id }}" {% if selected.car_class_id == cc.id %}selected{% endif %}>{{ cc.name }}</option>
+            {% endfor %}
+          </select>
+        </div>
+        <div class="field">
+          <label for="f_pax">Минимум пассажиров</label>
+          <input class="input" id="f_pax" type="number" name="passengers" min="1" max="8" value="{{ selected.passengers or '' }}" placeholder="Например, 4">
+        </div>
+      </div>
+
+      <div class="filter-group">
+        <div class="filter-group-title">Опции салона</div>
+        <div class="checkbox-list">
+          {% for feat in features %}
+            <label class="checkbox-item">
+              <input type="checkbox" name="feature" value="{{ feat.id }}" {% if feat.id in selected.feature_ids %}checked{% endif %}>
+              <span>{{ feat.name }}</span>
+            </label>
+          {% endfor %}
+        </div>
+      </div>
+
+      <div style="display:flex;gap:8px;">
+        <button type="submit" class="btn btn-primary" style="flex:1;">Применить</button>
+        <a class="btn btn-secondary" href="{{ url_for('catalog') }}">Сброс</a>
+      </div>
+    </form>
+  </aside>
+
+  <div>
+    <div class="catalog-toolbar">
+      <div class="segment-tabs">
+        <a class="segment-tab {% if not selected.category %}active{% endif %}" href="{{ url_for('catalog', zone_id=selected.zone_id or '', trip_date=selected.trip_date, start_time=selected.start_time, hours=selected.hours) }}">Все</a>
+        <a class="segment-tab {% if selected.category == 'passenger' %}active{% endif %}" href="{{ url_for('catalog', category='passenger', zone_id=selected.zone_id or '', trip_date=selected.trip_date, start_time=selected.start_time, hours=selected.hours) }}">Легковые</a>
+        <a class="segment-tab {% if selected.category == 'transfer' %}active{% endif %}" href="{{ url_for('catalog', category='transfer', zone_id=selected.zone_id or '', trip_date=selected.trip_date, start_time=selected.start_time, hours=selected.hours) }}">Минивэны и трансферы</a>
+      </div>
+      <div class="mono" style="font-size:13px;color:var(--text-muted);">Найдено автомобилей: {{ cars | length }}</div>
+    </div>
+
+    {% if cars %}
+      <div class="catalog-grid">
+        {% for c in cars %}
+          <article class="spot-card">
+            <div class="spot-media">
+              <span class="spot-code card-code-overlay">{{ c.code }}</span>
+              <span class="card-status-overlay">
+                <span class="status-dot {{ c.status }}"></span>{{ status_labels[c.status] }}
+              </span>
+              <img src="{{ url_for('static', filename=c.image_path) }}" alt="{{ c.title }}">
+            </div>
+            <div class="spot-body">
+              <div class="spot-meta-line">
+                <span>{{ c.zone_name }} · подача ~{{ c.pickup_minutes }} мин</span>
+                {% if c.reviews_count > 0 %}
+                  <span class="mono">{{ c.avg_rating }} ({{ c.reviews_count }})</span>
+                {% endif %}
+              </div>
+              <h2 class="spot-title"><a href="{{ url_for('car_detail', car_id=c.id, trip_date=selected.trip_date, start_time=selected.start_time, hours=selected.hours) }}">{{ c.title }}</a></h2>
+              <p class="spot-desc">{{ c.description }}</p>
+              <div class="spot-specs">
+                <span class="spec-item">До {{ c.capacity }} пасс.</span>
+                <span class="spec-item">{{ c.trunk_liters }} л</span>
+                <span class="spec-item">{{ c.class_name }}</span>
+              </div>
+              {% if c.features_list %}
+                <div class="spot-amenities-line">{{ c.features_list }}</div>
+              {% endif %}
+              <div class="spot-footer">
+                <div class="spot-price">{{ c.price_per_hour | rub }} <span>/ час</span></div>
+                <a class="btn btn-primary btn-sm" href="{{ url_for('car_detail', car_id=c.id, trip_date=selected.trip_date, start_time=selected.start_time, hours=selected.hours) }}">Заказать</a>
+              </div>
+            </div>
+          </article>
+        {% endfor %}
+      </div>
+    {% else %}
+      <div class="panel" style="text-align:center;padding:48px 24px;">
+        <h3 style="margin:0 0 8px;font-weight:500;">Подходящих свободных автомобилей не найдено</h3>
+        <p class="section-desc" style="margin-bottom:20px;">Попробуйте изменить время подачи или снять часть фильтров по опциям салона.</p>
+        <a class="btn btn-secondary" href="{{ url_for('catalog') }}">Показать весь автопарк</a>
+      </div>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

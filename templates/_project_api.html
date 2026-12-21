@@ -1,0 +1,51 @@
+<section class="weather-api-box" aria-label="Дорожная погода в городе">
+  <form method="get" action="{{ weather_action }}" class="weather-api-form">
+    {% if weather_trip_date %}
+      <input type="hidden" name="trip_date" value="{{ weather_trip_date }}">
+    {% endif %}
+    {% if weather_start_time %}
+      <input type="hidden" name="start_time" value="{{ weather_start_time }}">
+    {% endif %}
+    {% if weather_hours %}
+      <input type="hidden" name="hours" value="{{ weather_hours }}">
+    {% endif %}
+    <button class="btn btn-secondary btn-sm" type="submit" name="weather" value="1">
+      {{ weather_btn_label or "Дорожная погода в городе" }}
+    </button>
+    <span class="weather-api-hint">Open-Meteo API · запрос по кнопке</span>
+  </form>
+
+  {% if weather_extra %}
+    <div class="weather-api-result">
+      {% if weather_extra.error %}
+        <p class="weather-api-error" role="alert">{{ weather_extra.error }}</p>
+      {% else %}
+        <div class="weather-api-head">
+          <div>
+            {% if weather_extra.demo %}
+              <span class="weather-api-demo">Учебный пример</span>
+            {% endif %}
+            <div class="weather-api-current">
+              Сейчас на маршрутах: <strong>{{ weather_extra.data.current.temperature }} °C</strong> · {{ weather_extra.data.current.condition }} · ветер {{ weather_extra.data.current.wind }} м/с
+            </div>
+            <div class="weather-api-advice">{{ weather_extra.data.current.advice }}</div>
+          </div>
+          {% if not weather_extra.demo %}
+            <a class="weather-api-source" href="{{ weather_extra.url }}" target="_blank" rel="noopener noreferrer">Источник: {{ weather_extra.source }}</a>
+          {% endif %}
+        </div>
+
+        <div class="weather-api-days">
+          {% for day in weather_extra.data.days %}
+            <div class="weather-api-day">
+              <span class="mono">{{ day.date }}</span>
+              <span class="weather-api-cond">{{ day.condition }}</span>
+              <span class="mono">{{ day.t_min }}..{{ day.t_max }} °C</span>
+              <span class="weather-api-meta mono">осадки {{ day.precip }} мм · {{ day.wind }} м/с</span>
+            </div>
+          {% endfor %}
+        </div>
+      {% endif %}
+    </div>
+  {% endif %}
+</section>

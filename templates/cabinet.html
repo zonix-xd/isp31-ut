@@ -1,0 +1,142 @@
+{% extends "base.html" %}
+{% block title %}Мои поездки | Рома Такси{% endblock %}
+
+{% block content %}
+<section class="page-header">
+  <div class="container" style="display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;">
+    <div>
+      <h1 class="page-title">Мои поездки и заказы</h1>
+      <p class="section-desc">{{ current_user.full_name }} · {{ current_user.email }} · {{ current_user.phone }}</p>
+    </div>
+    <a class="btn btn-primary" href="{{ url_for('catalog') }}">Новый заказ такси</a>
+  </div>
+</section>
+
+<section class="section-tight">
+  <div class="container" style="display:flex;flex-direction:column;gap:20px;">
+    {% if orders %}
+      {% for o in orders %}
+        <article class="booking-item">
+          <div class="booking-item-head">
+            <div>
+              <div style="display:flex;align-items:center;gap:10px;margin-bottom:6px;flex-wrap:wrap;">
+                <span class="mono" style="font-size:13px;color:var(--text-muted);">Заказ №{{ o.id }}</span>
+                <span class="spot-code">{{ o.car_code }}</span>
+                <span class="mono" style="font-size:12px;color:var(--text-muted);">{{ o.plate_number }}</span>
+                <span class="status-indicator">
+                  <span class="status-dot {{ o.status }}"></span>{{ status_labels[o.status] }}
+                </span>
+              </div>
+              <h2 style="margin:0;font-size:20px;font-weight:500;">
+                <a href="{{ url_for('car_detail', car_id=o.car_id) }}">{{ o.car_title }}</a>
+              </h2>
+              <div class="list-row-sub">{{ o.zone_name }} · {{ o.class_name }}</div>
+            </div>
+            <div style="text-align:right;">
+              <div class="mono" style="font-size:20px;font-weight:500;">{{ o.total_price | rub }}</div>
+              <div class="list-row-sub mono">
+                Оплачено: {{ o.paid_amount | rub }}
+                {% if o.balance_due > 0 and o.status != 'cancelled' %}
+                  · Остаток: {{ o.balance_due | rub }}
+                {% endif %}
+              </div>
+            </div>
+          </div>
+
+          <div class="route-banner">
+            <span class="kv-label">Маршрут:</span>
+            <span style="font-weight:500;">{{ o.pickup_address }}</span>
+            <span class="mono" style="color:var(--accent-ink);">→</span>
+            <span style="font-weight:500;">{{ o.dropoff_address }}</span>
+          </div>
+
+          <div class="booking-cols">
+            <div>
+              <div class="kv-label">Время подачи и окончания</div>
+              <div class="kv-value mono">{{ o.pickup_at }} → {{ o.dropoff_at[11:16] }} ({{ o.hours }} ч.)</div>
+            </div>
+            <div>
+              <div class="kv-label">Пассажиры</div>
+              <div class="kv-value">{{ o.passengers_count }} чел.</div>
+            </div>
+            <div>
+              <div class="kv-label">Подача и аренда</div>
+              <div class="kv-value mono">{{ o.ride_price | rub }}</div>
+            </div>
+            <div>
+              <div class="kv-label">Опции и услуги</div>
+              <div class="kv-value mono">{{ (o.options_price + o.services_price) | rub }}</div>
+            </div>
+          </div>
+
+          {% if o.option_items or o.service_items %}
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;font-size:13px;color:var(--text-secondary);">
+              {% if o.option_items %}
+                <div>
+                  <div style="font-weight:500;color:var(--text-primary);margin-bottom:4px;">Опции в салон</div>
+                  {% for opt in o.option_items %}
+                    <div>{{ opt.name }}: <span class="mono">{{ opt.quantity }} шт. × {{ opt.hours }} ч.</span></div>
+                  {% endfor %}
+                </div>
+              {% endif %}
+              {% if o.service_items %}
+                <div>
+                  <div style="font-weight:500;color:var(--text-primary);margin-bottom:4px;">Дополнительные услуги</div>
+                  {% for srv in o.service_items %}
+                    <div>{{ srv.name }}: <span class="mono">{{ srv.quantity }} ({{ srv.unit }})</span></div>
+                  {% endfor %}
+                </div>
+              {% endif %}
+            </div>
+          {% endif %}
+
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;">
+            <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+              {% if o.balance_due > 0 and o.status not in ('cancelled', 'completed') %}
+                <form method="post" action="{{ url_for('pay_order', order_id=o.id) }}" style="display:flex;align-items:center;gap:8px;">
+                  <select class="select" name="method" style="height:34px;font-size:13px;">
+                    <option value="sbp">СБП</option>
+                    <option value="card">Банковская карта</option>
+                    <option value="cash">Наличные водителю</option>
+                  </select>
+                  <button type="submit" class="btn btn-primary btn-sm">Оплатить {{ o.balance_due | rub }}</button>
+                </form>
+              {% endif %}
+
+              {% if o.status in ('pending', 'confirmed') %}
+                <form method="post" action="{{ url_for('cancel_order', order_id=o.id) }}">
+                  <button type="submit" class="btn btn-danger btn-sm">Отменить заказ</button>
+                </form>
+              {% endif %}
+            </div>
+
+            {% if o.has_review %}
+              <span class="list-row-sub">Отзыв опубликован</span>
+            {% endif %}
+          </div>
+
+          {% if o.status in ('completed', 'in_progress') and not o.has_review %}
+            <form method="post" action="{{ url_for('submit_review', order_id=o.id) }}" class="review-form">
+              <select class="select" name="rating" style="height:38px;">
+                <option value="5">Оценка 5 / 5</option>
+                <option value="4">Оценка 4 / 5</option>
+                <option value="3">Оценка 3 / 5</option>
+                <option value="2">Оценка 2 / 5</option>
+                <option value="1">Оценка 1 / 5</option>
+              </select>
+              <input class="input" name="comment" required minlength="5" placeholder="Поделитесь впечатлениями о водителе и автомобиле">
+              <button type="submit" class="btn btn-secondary btn-sm" style="height:38px;">Оставить отзыв</button>
+            </form>
+          {% endif %}
+        </article>
+      {% endfor %}
+    {% else %}
+      <div class="panel" style="text-align:center;padding:48px 24px;">
+        <h2 style="margin:0 0 8px;font-weight:500;">У вас пока нет заказов такси</h2>
+        <p class="section-desc" style="margin-bottom:20px;">Выберите автомобиль эконом, комфорт или минивэн в каталоге таксопарка.</p>
+        <a class="btn btn-primary" href="{{ url_for('catalog') }}">Открыть автопарк</a>
+      </div>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Диспетчерская | Рома Такси{% endblock %}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Lora:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body class="admin-body">
+  <div class="admin-shell">
+    <aside class="admin-sidebar">
+      <a class="brand" href="{{ url_for('index') }}" style="padding:4px 8px;">
+        <svg class="brand-mark" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <rect x="3" y="6" width="18" height="12" rx="3" fill="#E5A317" stroke="#1A1917" stroke-width="1.6"/>
+          <rect x="6" y="9" width="4" height="3" fill="#1A1917"/>
+          <rect x="10" y="12" width="4" height="3" fill="#1A1917"/>
+          <rect x="14" y="9" width="4" height="3" fill="#1A1917"/>
+        </svg>
+        <span>Рома Такси</span>
+      </a>
+
+      <nav class="admin-nav-section" aria-label="Разделы управления">
+        <div class="admin-nav-label">Операции</div>
+        <a class="admin-nav-link {% if active_tab == 'overview' %}active{% endif %}" href="{{ url_for('admin_dashboard') }}">
+          <svg class="icon icon-muted" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>
+          <span>Сводка и заказы</span>
+        </a>
+        <a class="admin-nav-link {% if active_tab == 'cars' %}active{% endif %}" href="{{ url_for('admin_cars') }}">
+          <svg class="icon icon-muted" viewBox="0 0 24 24"><path d="M5 17H3v-5l2.5-5h13L21 12v5h-2"/><circle cx="7.5" cy="17" r="2.5"/><circle cx="16.5" cy="17" r="2.5"/></svg>
+          <span>Автопарк</span>
+        </a>
+        <a class="admin-nav-link {% if active_tab == 'inventory' %}active{% endif %}" href="{{ url_for('admin_inventory') }}">
+          <svg class="icon icon-muted" viewBox="0 0 24 24"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg>
+          <span>Опции и услуги</span>
+        </a>
+      </nav>
+
+      <nav class="admin-nav-section" aria-label="База данных">
+        <div class="admin-nav-label">База данных</div>
+        <a class="admin-nav-link {% if active_tab == 'database' %}active{% endif %}" href="{{ url_for('admin_database') }}">
+          <svg class="icon icon-muted" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5"/><path d="M3 12a9 3 0 0 0 18 0"/></svg>
+          <span>Структура и SQL</span>
+        </a>
+        <a class="admin-nav-link" href="{{ url_for('index') }}">
+          <svg class="icon icon-muted" viewBox="0 0 24 24"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>
+          <span>Открыть сайт</span>
+        </a>
+      </nav>
+
+      <div style="margin-top:auto;padding:12px 8px 0;border-top:1px solid var(--hairline);">
+        <div style="font-size:13px;font-weight:500;">{{ current_user.full_name }}</div>
+        <div class="list-row-sub" style="margin-bottom:8px;">Диспетчер / Админ</div>
+        <form method="post" action="{{ url_for('logout') }}">
+          <button type="submit" class="link-quiet" style="padding:4px 0;">Выйти из профиля</button>
+        </form>
+      </div>
+    </aside>
+
+    <main class="admin-main">
+      {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+          <div style="display:flex;flex-direction:column;gap:8px;margin-bottom:20px;">
+            {% for category, msg in messages %}
+              <div class="flash flash-{{ category }}">{{ msg }}</div>
+            {% endfor %}
+          </div>
+        {% endif %}
+      {% endwith %}
+
+      {% block admin_content %}{% endblock %}
+    </main>
+  </div>
+</body>
+</html>

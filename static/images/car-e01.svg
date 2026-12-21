@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 440" fill="none">
+  <rect width="640" height="440" fill="#F2EFE7"/>
+  <circle cx="128" cy="96" r="32" fill="#EFE0BC"/>
+  <circle cx="128" cy="96" r="21" fill="#F7EBD0"/>
+  <g fill="#E5E1D6" stroke="#9B9385" stroke-width="1.2">
+    <rect x="56" y="176" width="84" height="114" rx="2"/>
+    <rect x="156" y="142" width="96" height="148" rx="2"/>
+    <rect x="466" y="160" width="110" height="130" rx="2"/>
+    <path d="M276 290 V222 C276 202 316 202 316 222 V290 Z"/>
+  </g>
+  <rect x="0" y="290" width="640" height="150" fill="#DCD8CD"/>
+  <line x1="0" y1="364" x2="640" y2="364" stroke="#FAF6EE" stroke-width="3.5" stroke-dasharray="28 22"/>
+  <rect x="560" y="204" width="22" height="22" rx="3" fill="#E5A317" stroke="#1A1917" stroke-width="1.4"/>
+  <line x1="571" y1="226" x2="571" y2="294" stroke="#1A1917" stroke-width="2"/>
+  <text x="565" y="220" fill="#1A1917" font-family="IBM Plex Mono, monospace" font-size="13" font-weight="700">T</text>
+  <g stroke="#1A1917" stroke-width="2" stroke-linejoin="round">
+    <path d="M138 318 L146 268 C150 250 166 244 190 242 L244 206 C260 197 284 194 318 194 H378 C406 194 428 208 448 238 L496 248 C510 252 518 264 518 280 V318 H138 Z" fill="#FAF6EE"/>
+    <rect x="140" y="276" width="376" height="14" fill="#E5A317" stroke="none"/>
+    <line x1="140" y1="276" x2="516" y2="276" stroke-width="1.4"/>
+    <line x1="140" y1="290" x2="516" y2="290" stroke-width="1.4"/>
+    <path d="M250 209 L200 242 H310 V204 H268 C260 204 254 206 250 209 Z" fill="#D5E2DF" stroke-width="1.6"/>
+    <path d="M324 204 H376 C396 204 414 214 430 242 H324 Z" fill="#D5E2DF" stroke-width="1.6"/>
+    <rect x="302" y="176" width="56" height="18" rx="4" fill="#E5A317" stroke-width="1.6"/>
+    <rect x="312" y="180" width="8" height="4" fill="#1A1917" stroke="none"/>
+    <rect x="320" y="184" width="8" height="4" fill="#1A1917" stroke="none"/>
+    <rect x="328" y="180" width="8" height="4" fill="#1A1917" stroke="none"/>
+    <rect x="336" y="184" width="8" height="4" fill="#1A1917" stroke="none"/>
+    <rect x="500" y="254" width="16" height="14" rx="3" fill="#F8E29B" stroke-width="1.4"/>
+    <rect x="140" y="256" width="14" height="12" rx="2" fill="#D96B4F" stroke-width="1.4"/>
+  </g>
+  <g stroke="#1A1917" stroke-width="2">
+    <circle cx="218" cy="318" r="30" fill="#2A2824"/>
+    <circle cx="218" cy="318" r="15" fill="#DDD7C8" stroke-width="1.5"/>
+    <circle cx="442" cy="318" r="30" fill="#2A2824"/>
+    <circle cx="442" cy="318" r="15" fill="#DDD7C8" stroke-width="1.5"/>
+  </g>
+</svg>

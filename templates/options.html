@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+{% block title %}Опции в салон и услуги | Рома Такси{% endblock %}
+
+{% block content %}
+<section class="page-header">
+  <div class="container">
+    <h1 class="page-title">Опции в поездку и услуги диспетчерской</h1>
+    <p class="section-desc">Остатки оснащения на базе таксопарка рассчитываются в реальном времени по активным заказам</p>
+  </div>
+</section>
+
+<section class="section-tight">
+  <div class="container" style="display:flex;flex-direction:column;gap:28px;">
+    <div class="panel">
+      <div class="panel-head">
+        <h2 class="panel-title">Оснащение и аксессуары в автомобиль</h2>
+        <span class="mono" style="font-size:13px;color:var(--text-muted);">{{ options_list | length }} позиций</span>
+      </div>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Наименование</th>
+              <th>Категория</th>
+              <th>Описание</th>
+              <th class="right">Свободно сейчас</th>
+              <th class="right">Тариф в час</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for opt in options_list %}
+              <tr>
+                <td style="font-weight:500;">{{ opt.name }}</td>
+                <td style="color:var(--text-secondary);">{{ opt_category_labels.get(opt.category, opt.category) }}</td>
+                <td style="color:var(--text-secondary);">{{ opt.description }}</td>
+                <td class="right mono">{{ [opt.available_stock, 0] | max }} / {{ opt.total_stock }}</td>
+                <td class="right mono" style="font-weight:500;">{{ opt.price_per_hour | rub }}</td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-head">
+        <h2 class="panel-title">Дополнительные услуги таксопарка</h2>
+        <a class="btn btn-primary btn-sm" href="{{ url_for('catalog') }}">Перейти к заказу</a>
+      </div>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Услуга</th>
+              <th>Описание</th>
+              <th>Единица</th>
+              <th class="right">Стоимость</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for srv in services_list %}
+              <tr>
+                <td style="font-weight:500;">{{ srv.name }}</td>
+                <td style="color:var(--text-secondary);">{{ srv.description }}</td>
+                <td style="color:var(--text-muted);">{{ srv.unit }}</td>
+                <td class="right mono" style="font-weight:500;">{{ srv.price | rub }}</td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

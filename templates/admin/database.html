@@ -1,0 +1,81 @@
+{% extends "admin/base_admin.html" %}
+{% block title %}Структура базы данных | Диспетчерская{% endblock %}
+
+{% block admin_content %}
+<div class="admin-topbar">
+  <div>
+    <h1 class="admin-title">Структура базы данных SQLite</h1>
+    <div class="list-row-sub">Живая интроспекция таблиц, внешних ключей, представлений и триггеров из sqlite_master</div>
+  </div>
+</div>
+
+<div class="kpi-grid kpi-grid-3">
+  <div class="kpi-card">
+    <div class="kpi-label">Таблиц в 3НФ</div>
+    <div class="kpi-figure">{{ schema_info.tables | length }}</div>
+    <div class="kpi-sub">включая 3 связующие таблицы M:N</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-label">SQL-представлений (VIEW)</div>
+    <div class="kpi-figure">{{ schema_info.views | length }}</div>
+    <div class="kpi-sub">автопарк, детали заказов и отчёты</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-label">Триггеров целостности</div>
+    <div class="kpi-figure">{{ schema_info.triggers | length }}</div>
+    <div class="kpi-sub">запрет пересечений времени и авторасчёт</div>
+  </div>
+</div>
+
+<div class="admin-card" style="margin-bottom:24px;">
+  <h2 class="panel-title" style="margin-bottom:14px;">Таблицы и внешние ключи</h2>
+  <div class="schema-grid">
+    {% for t in schema_info.tables %}
+      <div style="border:1px solid var(--hairline);border-radius:var(--radius-md);padding:16px;background:#faf9f7;">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;">
+          <span class="mono" style="font-weight:500;font-size:14px;">{{ t.name }}</span>
+          <span class="mono" style="font-size:12px;color:var(--text-muted);">{{ t.row_count }} строк</span>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px;">
+          {% for col in t.columns %}
+            <span class="mono" style="font-size:11px;padding:2px 6px;border-radius:4px;background:#ffffff;border:1px solid var(--hairline);">
+              {% if col.pk %}PK {% endif %}{{ col.name }}
+            </span>
+          {% endfor %}
+        </div>
+        {% if t.foreign_keys %}
+          <div style="font-size:12px;color:var(--accent-ink);" class="mono">
+            {% for fk in t.foreign_keys %}
+              <div>FK {{ fk.from }} → {{ fk.table }}.{{ fk.to }}</div>
+            {% endfor %}
+          </div>
+        {% endif %}
+      </div>
+    {% endfor %}
+  </div>
+</div>
+
+<div class="admin-card" style="margin-bottom:24px;">
+  <h2 class="panel-title" style="margin-bottom:14px;">Представления (VIEW)</h2>
+  <div style="display:flex;flex-direction:column;gap:14px;">
+    {% for v in schema_info.views %}
+      <div>
+        <div class="mono" style="font-size:13px;font-weight:500;">{{ v.name }}</div>
+        <pre class="code-block">{{ v.sql }}</pre>
+      </div>
+    {% endfor %}
+  </div>
+</div>
+
+<div class="admin-card">
+  <h2 class="panel-title" style="margin-bottom:14px;">Триггеры (TRIGGER)</h2>
+  <div style="display:flex;flex-direction:column;gap:14px;">
+    {% for tr in schema_info.triggers %}
+      <div>
+        <div class="mono" style="font-size:13px;font-weight:500;">{{ tr.name }} <span style="color:var(--text-muted);">on {{ tr.tbl_name }}</span></div>
+        <pre class="code-block">{{ tr.sql }}</pre>
+      </div>
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}
