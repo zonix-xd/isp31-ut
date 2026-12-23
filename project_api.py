@@ -1,6 +1,10 @@
+import json
 import os
+import socket
+import urllib.error
+import urllib.parse
+import urllib.request
 from datetime import date, timedelta
-import requests
 
 API_URL = "https://api.open-meteo.com/v1/forecast"
 SOURCE_URL = "https://open-meteo.com/"
@@ -42,14 +46,15 @@ def get_json(url, params, sample):
     if mode == "demo":
         return sample
     if mode == "offline":
-        raise requests.Timeout()
+        raise TimeoutError()
     if mode != "live":
         raise ValueError("Проверьте API_MODE")
 
     headers = {"User-Agent": os.getenv("TAXI_USER_AGENT", "RomaTaxiDispatch/1.0")}
-    result = requests.get(url, params=params, headers=headers, timeout=4)
-    result.raise_for_status()
-    data = result.json()
+    query = urllib.parse.urlencode(params)
+    req = urllib.request.Request(f"{url}?{query}", headers=headers)
+    with urllib.request.urlopen(req, timeout=4) as resp:
+        data = json.loads(resp.read().decode("utf-8"))
     if not isinstance(data, dict) or "error" in data:
         raise ValueError("Некорректный ответ API")
     return data
@@ -192,10 +197,13 @@ def load_extra(provider, *args):
             "demo": mode == "demo",
             "error": None,
         }
-    except requests.Timeout:
+    except (TimeoutError, socket.timeout):
         message = "Время ожидания истекло. Повторите позже."
     except (KeyError, ValueError, TypeError, AttributeError):
         message = "Данные о дорожной погоде недоступны."
-    except requests.RequestException:
-        message = "Нет связи с внешним сервисом погоды."
+    except urllib.error.URLError as exc:
+        if isinstance(exc.reason, (TimeoutError, socket.timeout)):
+            message = "Время ожидания истекло. Повторите позже."
+        else:
+            message = "Нет связи с внешним сервисом погоды."
     return {"error": message}

@@ -1,9 +1,18 @@
 import os
 import sqlite3
+import sys
 from datetime import date, datetime, timedelta
-from werkzeug.security import generate_password_hash
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+ROOT_DIR = os.path.dirname(BASE_DIR)
+if ROOT_DIR not in sys.path:
+    sys.path.insert(0, ROOT_DIR)
+
+try:
+    from werkzeug.security import generate_password_hash
+except ImportError:
+    from mini_flask import generate_password_hash
+
 DB_PATH = os.path.join(BASE_DIR, "taxi.db")
 SCHEMA_PATH = os.path.join(BASE_DIR, "schema.sql")
 

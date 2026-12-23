@@ -2,8 +2,24 @@ import os
 import sqlite3
 from datetime import date, datetime, timedelta
 from functools import wraps
-from flask import Flask, flash, g, jsonify, redirect, render_template, request, session, url_for
-from werkzeug.security import check_password_hash, generate_password_hash
+
+try:
+    from flask import Flask, flash, g, jsonify, redirect, render_template, request, session, url_for
+    from werkzeug.security import check_password_hash, generate_password_hash
+except ImportError:
+    from mini_flask import (
+        Flask,
+        check_password_hash,
+        flash,
+        g,
+        generate_password_hash,
+        jsonify,
+        redirect,
+        render_template,
+        request,
+        session,
+        url_for,
+    )
 
 from db.init_db import DB_PATH, get_connection, init_database
 from db import queries
