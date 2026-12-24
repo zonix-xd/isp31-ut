@@ -1,1 +1,1597 @@
-{"_type":"Project","_id":"PROJ_0001","name":"Таксопарк Рома Такси","ownedElements":[{"_type":"UMLModel","_id":"UMLM_0002","_parent":{"$ref":"PROJ_0001"},"name":"Модель вариантов использования","ownedElements":[{"_type":"UMLUseCaseDiagram","_id":"UCD_0003","_parent":{"$ref":"UMLM_0002"},"name":"Диаграмма вариантов использования","ownedViews":[{"_type":"UMLActorView","_id":"ACTV_0007","_parent":{"$ref":"UCD_0003"},"model":{"$ref":"ACT_0006"},"left":90,"top":260,"width":64,"height":84},{"_type":"UMLActorView","_id":"ACTV_0009","_parent":{"$ref":"UCD_0003"},"model":{"$ref":"ACT_0008"},"left":90,"top":490,"width":64,"height":84},{"_type":"UMLActorView","_id":"ACTV_0011","_parent":{"$ref":"UCD_0003"},"model":{"$ref":"ACT_0010"},"left":1040,"top":340,"width":64,"height":84},{"_type":"UMLUseCaseView","_id":"UCV_0013","_parent":{"$ref":"UCD_0003"},"model":{"$ref":"UC_0012"},"left":310,"top":95,"width":210,"height":48},{"_type":"UMLUseCaseView","_id":"UCV_0015","_parent":{"$ref":"UCD_0003"},"model":{"$ref":"UC_0014"},"left":310,"top":175,"width":210,"height":48},{"_type":"UMLUseCaseView","_id":"UCV_0017","_parent":{"$ref":"UCD_0003"},"model":{"$ref":"UC_0016"},"left":310,"top":255,"width":210,"height":48},{"_type":"UMLUseCaseView","_id":"UCV_0019","_parent":{"$ref":"UCD_0003"},"model":{"$ref":"UC_0018"},"left":310,"top":365,"width":210,"height":48},{"_type":"UMLUseCaseView","_id":"UCV_0021","_parent":{"$ref":"UCD_0003"},"model":{"$ref":"UC_0020"},"left":620,"top":365,"width":210,"height":48},{"_type":"UMLUseCaseView","_id":"UCV_0023","_parent":{"$ref":"UCD_0003"},"model":{"$ref":"UC_0022"},"left":620,"top":455,"width":210,"height":48},{"_type":"UMLUseCaseView","_id":"UCV_0025","_parent":{"$ref":"UCD_0003"},"model":{"$ref":"UC_0024"},"left":620,"top":540,"width":210,"height":48},{"_type":"UMLUseCaseView","_id":"UCV_0027","_parent":{"$ref":"UCD_0003"},"model":{"$ref":"UC_0026"},"left":310,"top":475,"width":210,"height":48},{"_type":"UMLUseCaseView","_id":"UCV_0029","_parent":{"$ref":"UCD_0003"},"model":{"$ref":"UC_0028"},"left":310,"top":560,"width":210,"height":48},{"_type":"UMLUseCaseView","_id":"UCV_0031","_parent":{"$ref":"UCD_0003"},"model":{"$ref":"UC_0030"},"left":760,"top":145,"width":210,"height":48},{"_type":"UMLUseCaseView","_id":"UCV_0033","_parent":{"$ref":"UCD_0003"},"model":{"$ref":"UC_0032"},"left":760,"top":235,"width":210,"height":48},{"_type":"UMLGeneralizationView","_id":"GENV_0035","_parent":{"$ref":"UCD_0003"},"model":{"$ref":"GEN_0034"},"head":{"$ref":"ACTV_0007"},"tail":{"$ref":"ACTV_0009"}},{"_type":"UMLAssociationView","_id":"ASCV_0039","_parent":{"$ref":"UCD_0003"},"model":{"$ref":"ASC_0036"},"tail":{"$ref":"ACTV_0007"},"head":{"$ref":"UCV_0013"}},{"_type":"UMLAssociationView","_id":"ASCV_0043","_parent":{"$ref":"UCD_0003"},"model":{"$ref":"ASC_0040"},"tail":{"$ref":"ACTV_0007"},"head":{"$ref":"UCV_0015"}},{"_type":"UMLAssociationView","_id":"ASCV_0047","_parent":{"$ref":"UCD_0003"},"model":{"$ref":"ASC_0044"},"tail":{"$ref":"ACTV_0007"},"head":{"$ref":"UCV_0017"}},{"_type":"UMLAssociationView","_id":"ASCV_0051","_parent":{"$ref":"UCD_0003"},"model":{"$ref":"ASC_0048"},"tail":{"$ref":"ACTV_0009"},"head":{"$ref":"UCV_0019"}},{"_type":"UMLAssociationView","_id":"ASCV_0055","_parent":{"$ref":"UCD_0003"},"model":{"$ref":"ASC_0052"},"tail":{"$ref":"ACTV_0009"},"head":{"$ref":"UCV_0027"}},{"_type":"UMLAssociationView","_id":"ASCV_0059","_parent":{"$ref":"UCD_0003"},"model":{"$ref":"ASC_0056"},"tail":{"$ref":"ACTV_0009"},"head":{"$ref":"UCV_0029"}},{"_type":"UMLAssociationView","_id":"ASCV_0063","_parent":{"$ref":"UCD_0003"},"model":{"$ref":"ASC_0060"},"tail":{"$ref":"ACTV_0011"},"head":{"$ref":"UCV_0031"}},{"_type":"UMLAssociationView","_id":"ASCV_0067","_parent":{"$ref":"UCD_0003"},"model":{"$ref":"ASC_0064"},"tail":{"$ref":"ACTV_0011"},"head":{"$ref":"UCV_0033"}},{"_type":"UMLIncludeView","_id":"INCV_0069","_parent":{"$ref":"UCD_0003"},"model":{"$ref":"INC_0068"},"tail":{"$ref":"UCV_0019"},"head":{"$ref":"UCV_0021"}},{"_type":"UMLExtendView","_id":"EXTV_0071","_parent":{"$ref":"UCD_0003"},"model":{"$ref":"EXT_0070"},"tail":{"$ref":"UCV_0023"},"head":{"$ref":"UCV_0019"}},{"_type":"UMLExtendView","_id":"EXTV_0073","_parent":{"$ref":"UCD_0003"},"model":{"$ref":"EXT_0072"},"tail":{"$ref":"UCV_0025"},"head":{"$ref":"UCV_0019"}}]},{"_type":"UMLActor","_id":"ACT_0006","_parent":{"$ref":"UMLM_0002"},"name":"Посетитель"},{"_type":"UMLActor","_id":"ACT_0008","_parent":{"$ref":"UMLM_0002"},"name":"Пассажир"},{"_type":"UMLActor","_id":"ACT_0010","_parent":{"$ref":"UMLM_0002"},"name":"Диспетчер (Рома)"},{"_type":"UMLUseCase","_id":"UC_0012","_parent":{"$ref":"UMLM_0002"},"name":"Просмотр схемы зон и автопарка"},{"_type":"UMLUseCase","_id":"UC_0014","_parent":{"$ref":"UMLM_0002"},"name":"Подбор авто по времени и опциям"},{"_type":"UMLUseCase","_id":"UC_0016","_parent":{"$ref":"UMLM_0002"},"name":"Регистрация и вход в систему"},{"_type":"UMLUseCase","_id":"UC_0018","_parent":{"$ref":"UMLM_0002"},"name":"Оформление заказа такси"},{"_type":"UMLUseCase","_id":"UC_0020","_parent":{"$ref":"UMLM_0002"},"name":"Проверка слотов и расчёт тарифа"},{"_type":"UMLUseCase","_id":"UC_0022","_parent":{"$ref":"UMLM_0002"},"name":"Добавление кресел и опций"},{"_type":"UMLUseCase","_id":"UC_0024","_parent":{"$ref":"UMLM_0002"},"name":"Выбор услуг диспетчерской"},{"_type":"UMLUseCase","_id":"UC_0026","_parent":{"$ref":"UMLM_0002"},"name":"Оплата поездки"},{"_type":"UMLUseCase","_id":"UC_0028","_parent":{"$ref":"UMLM_0002"},"name":"Публикация отзыва"},{"_type":"UMLUseCase","_id":"UC_0030","_parent":{"$ref":"UMLM_0002"},"name":"Управление заказами и оплатами"},{"_type":"UMLUseCase","_id":"UC_0032","_parent":{"$ref":"UMLM_0002"},"name":"Управление автопарком и базой"},{"_type":"UMLGeneralization","_id":"GEN_0034","_parent":{"$ref":"ACT_0008"},"source":{"$ref":"ACT_0008"},"target":{"$ref":"ACT_0006"}},{"_type":"UMLAssociation","_id":"ASC_0036","_parent":{"$ref":"ACT_0006"},"end1":{"$ref":"UMLAssociationEnd","_id":"AE_0037","reference":{"$ref":"ACT_0006"}},"end2":{"$ref":"UMLAssociationEnd","_id":"AE_0038","reference":{"$ref":"UC_0012"}}},{"_type":"UMLAssociation","_id":"ASC_0040","_parent":{"$ref":"ACT_0006"},"end1":{"$ref":"UMLAssociationEnd","_id":"AE_0041","reference":{"$ref":"ACT_0006"}},"end2":{"$ref":"UMLAssociationEnd","_id":"AE_0042","reference":{"$ref":"UC_0014"}}},{"_type":"UMLAssociation","_id":"ASC_0044","_parent":{"$ref":"ACT_0006"},"end1":{"$ref":"UMLAssociationEnd","_id":"AE_0045","reference":{"$ref":"ACT_0006"}},"end2":{"$ref":"UMLAssociationEnd","_id":"AE_0046","reference":{"$ref":"UC_0016"}}},{"_type":"UMLAssociation","_id":"ASC_0048","_parent":{"$ref":"ACT_0008"},"end1":{"$ref":"UMLAssociationEnd","_id":"AE_0049","reference":{"$ref":"ACT_0008"}},"end2":{"$ref":"UMLAssociationEnd","_id":"AE_0050","reference":{"$ref":"UC_0018"}}},{"_type":"UMLAssociation","_id":"ASC_0052","_parent":{"$ref":"ACT_0008"},"end1":{"$ref":"UMLAssociationEnd","_id":"AE_0053","reference":{"$ref":"ACT_0008"}},"end2":{"$ref":"UMLAssociationEnd","_id":"AE_0054","reference":{"$ref":"UC_0026"}}},{"_type":"UMLAssociation","_id":"ASC_0056","_parent":{"$ref":"ACT_0008"},"end1":{"$ref":"UMLAssociationEnd","_id":"AE_0057","reference":{"$ref":"ACT_0008"}},"end2":{"$ref":"UMLAssociationEnd","_id":"AE_0058","reference":{"$ref":"UC_0028"}}},{"_type":"UMLAssociation","_id":"ASC_0060","_parent":{"$ref":"ACT_0010"},"end1":{"$ref":"UMLAssociationEnd","_id":"AE_0061","reference":{"$ref":"ACT_0010"}},"end2":{"$ref":"UMLAssociationEnd","_id":"AE_0062","reference":{"$ref":"UC_0030"}}},{"_type":"UMLAssociation","_id":"ASC_0064","_parent":{"$ref":"ACT_0010"},"end1":{"$ref":"UMLAssociationEnd","_id":"AE_0065","reference":{"$ref":"ACT_0010"}},"end2":{"$ref":"UMLAssociationEnd","_id":"AE_0066","reference":{"$ref":"UC_0032"}}},{"_type":"UMLInclude","_id":"INC_0068","_parent":{"$ref":"UC_0018"},"source":{"$ref":"UC_0018"},"target":{"$ref":"UC_0020"}},{"_type":"UMLExtend","_id":"EXT_0070","_parent":{"$ref":"UC_0022"},"source":{"$ref":"UC_0022"},"target":{"$ref":"UC_0018"}},{"_type":"UMLExtend","_id":"EXT_0072","_parent":{"$ref":"UC_0024"},"source":{"$ref":"UC_0024"},"target":{"$ref":"UC_0018"}}]},{"_type":"ERDDataModel","_id":"ERDM_0004","_parent":{"$ref":"PROJ_0001"},"name":"Модель базы данных","ownedElements":[{"_type":"ERDDiagram","_id":"ERDD_0005","_parent":{"$ref":"ERDM_0004"},"name":"ER-диаграмма базы данных","ownedViews":[{"_type":"ERDEntityView","_id":"ENTV_0075","_parent":{"$ref":"ERDD_0005"},"model":{"$ref":"ENT_0074"},"left":36,"top":40,"width":270,"height":162},{"_type":"ERDEntityView","_id":"ENTV_0084","_parent":{"$ref":"ERDD_0005"},"model":{"$ref":"ENT_0083"},"left":36,"top":224,"width":270,"height":198},{"_type":"ERDEntityView","_id":"ENTV_0094","_parent":{"$ref":"ERDD_0005"},"model":{"$ref":"ENT_0093"},"left":36,"top":445,"width":270,"height":126},{"_type":"ERDEntityView","_id":"ENTV_0101","_parent":{"$ref":"ERDD_0005"},"model":{"$ref":"ENT_0100"},"left":36,"top":595,"width":270,"height":90},{"_type":"ERDEntityView","_id":"ENTV_0106","_parent":{"$ref":"ERDD_0005"},"model":{"$ref":"ENT_0105"},"left":36,"top":710,"width":270,"height":144},{"_type":"ERDEntityView","_id":"ENTV_0114","_parent":{"$ref":"ERDD_0005"},"model":{"$ref":"ENT_0113"},"left":36,"top":880,"width":270,"height":126},{"_type":"ERDEntityView","_id":"ENTV_0121","_parent":{"$ref":"ERDD_0005"},"model":{"$ref":"ENT_0120"},"left":520,"top":250,"width":290,"height":252},{"_type":"ERDEntityView","_id":"ENTV_0134","_parent":{"$ref":"ERDD_0005"},"model":{"$ref":"ENT_0133"},"left":520,"top":550,"width":290,"height":72},{"_type":"ERDEntityView","_id":"ENTV_0138","_parent":{"$ref":"ERDD_0005"},"model":{"$ref":"ENT_0137"},"left":520,"top":660,"width":290,"height":252},{"_type":"ERDEntityView","_id":"ENTV_0150","_parent":{"$ref":"ERDD_0005"},"model":{"$ref":"ENT_0149"},"left":1120,"top":40,"width":290,"height":162},{"_type":"ERDEntityView","_id":"ENTV_0159","_parent":{"$ref":"ERDD_0005"},"model":{"$ref":"ENT_0158"},"left":1120,"top":265,"width":290,"height":144},{"_type":"ERDEntityView","_id":"ENTV_0167","_parent":{"$ref":"ERDD_0005"},"model":{"$ref":"ENT_0166"},"left":1120,"top":560,"width":290,"height":126},{"_type":"ERDEntityView","_id":"ENTV_0174","_parent":{"$ref":"ERDD_0005"},"model":{"$ref":"ENT_0173"},"left":1120,"top":770,"width":290,"height":108},{"_type":"ERDRelationshipView","_id":"RELV_0182","_parent":{"$ref":"ERDD_0005"},"model":{"$ref":"REL_0179"},"tail":{"$ref":"ENTV_0084"},"head":{"$ref":"ENTV_0121"}},{"_type":"ERDRelationshipView","_id":"RELV_0186","_parent":{"$ref":"ERDD_0005"},"model":{"$ref":"REL_0183"},"tail":{"$ref":"ENTV_0094"},"head":{"$ref":"ENTV_0121"}},{"_type":"ERDRelationshipView","_id":"RELV_0190","_parent":{"$ref":"ERDD_0005"},"model":{"$ref":"REL_0187"},"tail":{"$ref":"ENTV_0121"},"head":{"$ref":"ENTV_0134"}},{"_type":"ERDRelationshipView","_id":"RELV_0194","_parent":{"$ref":"ERDD_0005"},"model":{"$ref":"REL_0191"},"tail":{"$ref":"ENTV_0101"},"head":{"$ref":"ENTV_0134"}},{"_type":"ERDRelationshipView","_id":"RELV_0198","_parent":{"$ref":"ERDD_0005"},"model":{"$ref":"REL_0195"},"tail":{"$ref":"ENTV_0075"},"head":{"$ref":"ENTV_0138"}},{"_type":"ERDRelationshipView","_id":"RELV_0202","_parent":{"$ref":"ERDD_0005"},"model":{"$ref":"REL_0199"},"tail":{"$ref":"ENTV_0121"},"head":{"$ref":"ENTV_0138"}},{"_type":"ERDRelationshipView","_id":"RELV_0206","_parent":{"$ref":"ERDD_0005"},"model":{"$ref":"REL_0203"},"tail":{"$ref":"ENTV_0138"},"head":{"$ref":"ENTV_0167"}},{"_type":"ERDRelationshipView","_id":"RELV_0210","_parent":{"$ref":"ERDD_0005"},"model":{"$ref":"REL_0207"},"tail":{"$ref":"ENTV_0106"},"head":{"$ref":"ENTV_0167"}},{"_type":"ERDRelationshipView","_id":"RELV_0214","_parent":{"$ref":"ERDD_0005"},"model":{"$ref":"REL_0211"},"tail":{"$ref":"ENTV_0138"},"head":{"$ref":"ENTV_0174"}},{"_type":"ERDRelationshipView","_id":"RELV_0218","_parent":{"$ref":"ERDD_0005"},"model":{"$ref":"REL_0215"},"tail":{"$ref":"ENTV_0114"},"head":{"$ref":"ENTV_0174"}},{"_type":"ERDRelationshipView","_id":"RELV_0222","_parent":{"$ref":"ERDD_0005"},"model":{"$ref":"REL_0219"},"tail":{"$ref":"ENTV_0138"},"head":{"$ref":"ENTV_0159"}},{"_type":"ERDRelationshipView","_id":"RELV_0226","_parent":{"$ref":"ERDD_0005"},"model":{"$ref":"REL_0223"},"tail":{"$ref":"ENTV_0138"},"head":{"$ref":"ENTV_0150"}},{"_type":"ERDRelationshipView","_id":"RELV_0230","_parent":{"$ref":"ERDD_0005"},"model":{"$ref":"REL_0227"},"tail":{"$ref":"ENTV_0075"},"head":{"$ref":"ENTV_0150"}},{"_type":"ERDRelationshipView","_id":"RELV_0234","_parent":{"$ref":"ERDD_0005"},"model":{"$ref":"REL_0231"},"tail":{"$ref":"ENTV_0121"},"head":{"$ref":"ENTV_0150"}}]},{"_type":"ERDEntity","_id":"ENT_0074","_parent":{"$ref":"ERDM_0004"},"name":"users","columns":[{"_type":"ERDColumn","_id":"COL_0076","_parent":{"$ref":"ENT_0074"},"name":"id","type":"INTEGER","primaryKey":true,"foreignKey":false,"unique":false,"nullable":false},{"_type":"ERDColumn","_id":"COL_0077","_parent":{"$ref":"ENT_0074"},"name":"full_name","type":"TEXT","primaryKey":false,"foreignKey":false,"unique":false,"nullable":false},{"_type":"ERDColumn","_id":"COL_0078","_parent":{"$ref":"ENT_0074"},"name":"email","type":"TEXT","primaryKey":false,"foreignKey":false,"unique":true,"nullable":false},{"_type":"ERDColumn","_id":"COL_0079","_parent":{"$ref":"ENT_0074"},"name":"phone","type":"TEXT","primaryKey":false,"foreignKey":false,"unique":false,"nullable":false},{"_type":"ERDColumn","_id":"COL_0080","_parent":{"$ref":"ENT_0074"},"name":"password_hash","type":"TEXT","primaryKey":false,"foreignKey":false,"unique":false,"nullable":false},{"_type":"ERDColumn","_id":"COL_0081","_parent":{"$ref":"ENT_0074"},"name":"role","type":"TEXT","primaryKey":false,"foreignKey":false,"unique":false,"nullable":false},{"_type":"ERDColumn","_id":"COL_0082","_parent":{"$ref":"ENT_0074"},"name":"created_at","type":"TEXT","primaryKey":false,"foreignKey":false,"unique":false,"nullable":false}]},{"_type":"ERDEntity","_id":"ENT_0083","_parent":{"$ref":"ERDM_0004"},"name":"zones","columns":[{"_type":"ERDColumn","_id":"COL_0085","_parent":{"$ref":"ENT_0083"},"name":"id","type":"INTEGER","primaryKey":true,"foreignKey":false,"unique":false,"nullable":false},{"_type":"ERDColumn","_id":"COL_0086","_parent":{"$ref":"ENT_0083"},"name":"name","type":"TEXT","primaryKey":false,"foreignKey":false,"unique":true,"nullable":false},{"_type":"ERDColumn","_id":"COL_0087","_parent":{"$ref":"ENT_0083"},"name":"code","type":"TEXT","primaryKey":false,"foreignKey":false,"unique":true,"nullable":false},{"_type":"ERDColumn","_id":"COL_0088","_parent":{"$ref":"ENT_0083"},"name":"description","type":"TEXT","primaryKey":false,"foreignKey":false,"unique":false,"nullable":false},{"_type":"ERDColumn","_id":"COL_0089","_parent":{"$ref":"ENT_0083"},"name":"distance_to_center","type":"INTEGER","primaryKey":false,"foreignKey":false,"unique":false,"nullable":false},{"_type":"ERDColumn","_id":"COL_0090","_parent":{"$ref":"ENT_0083"},"name":"pickup_minutes","type":"INTEGER","primaryKey":false,"foreignKey":false,"unique":false,"nullable":false},{"_type":"ERDColumn","_id":"COL_0091","_parent":{"$ref":"ENT_0083"},"name":"road_type","type":"TEXT","primaryKey":false,"foreignKey":false,"unique":false,"nullable":false},{"_type":"ERDColumn","_id":"COL_0092","_parent":{"$ref":"ENT_0083"},"name":"map_x","type":"INTEGER","primaryKey":false,"foreignKey":false,"unique":false,"nullable":false},{"_type":"ERDColumn","_id":"COL_0092b","_parent":{"$ref":"ENT_0083"},"name":"map_y","type":"INTEGER","primaryKey":false,"foreignKey":false,"unique":false,"nullable":false}]},{"_type":"ERDEntity","_id":"ENT_0093","_parent":{"$ref":"ERDM_0004"},"name":"car_classes","columns":[{"_type":"ERDColumn","_id":"COL_0095","_parent":{"$ref":"ENT_0093"},"name":"id","type":"INTEGER","primaryKey":true,"foreignKey":false,"unique":false,"nullable":false},{"_type":"ERDColumn","_id":"COL_0096","_parent":{"$ref":"ENT_0093"},"name":"name","type":"TEXT","primaryKey":false,"foreignKey":false,"unique":true,"nullable":false},{"_type":"ERDColumn","_id":"COL_0097","_parent":{"$ref":"ENT_0093"},"name":"category","type":"TEXT","primaryKey":false,"foreignKey":false,"unique":false,"nullable":false},{"_type":"ERDColumn","_id":"COL_0098","_parent":{"$ref":"ENT_0093"},"name":"description","type":"TEXT","primaryKey":false,"foreignKey":false,"unique":false,"nullable":false},{"_type":"ERDColumn","_id":"COL_0099","_parent":{"$ref":"ENT_0093"},"name":"image_path","type":"TEXT","primaryKey":false,"foreignKey":false,"unique":false,"nullable":false}]},{"_type":"ERDEntity","_id":"ENT_0100","_parent":{"$ref":"ERDM_0004"},"name":"features","columns":[{"_type":"ERDColumn","_id":"COL_0102","_parent":{"$ref":"ENT_0100"},"name":"id","type":"INTEGER","primaryKey":true,"foreignKey":false,"unique":false,"nullable":false},{"_type":"ERDColumn","_id":"COL_0103","_parent":{"$ref":"ENT_0100"},"name":"name","type":"TEXT","primaryKey":false,"foreignKey":false,"unique":true,"nullable":false},{"_type":"ERDColumn","_id":"COL_0104","_parent":{"$ref":"ENT_0100"},"name":"category","type":"TEXT","primaryKey":false,"foreignKey":false,"unique":false,"nullable":false}]},{"_type":"ERDEntity","_id":"ENT_0105","_parent":{"$ref":"ERDM_0004"},"name":"options","columns":[{"_type":"ERDColumn","_id":"COL_0107","_parent":{"$ref":"ENT_0105"},"name":"id","type":"INTEGER","primaryKey":true,"foreignKey":false,"unique":false,"nullable":false},{"_type":"ERDColumn","_id":"COL_0108","_parent":{"$ref":"ENT_0105"},"name":"name","type":"TEXT","primaryKey":false,"foreignKey":false,"unique":true,"nullable":false},{"_type":"ERDColumn","_id":"COL_0109","_parent":{"$ref":"ENT_0105"},"name":"category","type":"TEXT","primaryKey":false,"foreignKey":false,"unique":false,"nullable":false},{"_type":"ERDColumn","_id":"COL_0110","_parent":{"$ref":"ENT_0105"},"name":"price_per_hour","type":"INTEGER","primaryKey":false,"foreignKey":false,"unique":false,"nullable":false},{"_type":"ERDColumn","_id":"COL_0111","_parent":{"$ref":"ENT_0105"},"name":"total_stock","type":"INTEGER","primaryKey":false,"foreignKey":false,"unique":false,"nullable":false},{"_type":"ERDColumn","_id":"COL_0112","_parent":{"$ref":"ENT_0105"},"name":"description","type":"TEXT","primaryKey":false,"foreignKey":false,"unique":false,"nullable":false}]},{"_type":"ERDEntity","_id":"ENT_0113","_parent":{"$ref":"ERDM_0004"},"name":"services","columns":[{"_type":"ERDColumn","_id":"COL_0115","_parent":{"$ref":"ENT_0113"},"name":"id","type":"INTEGER","primaryKey":true,"foreignKey":false,"unique":false,"nullable":false},{"_type":"ERDColumn","_id":"COL_0116","_parent":{"$ref":"ENT_0113"},"name":"name","type":"TEXT","primaryKey":false,"foreignKey":false,"unique":true,"nullable":false},{"_type":"ERDColumn","_id":"COL_0117","_parent":{"$ref":"ENT_0113"},"name":"unit","type":"TEXT","primaryKey":false,"foreignKey":false,"unique":false,"nullable":false},{"_type":"ERDColumn","_id":"COL_0118","_parent":{"$ref":"ENT_0113"},"name":"price","type":"INTEGER","primaryKey":false,"foreignKey":false,"unique":false,"nullable":false},{"_type":"ERDColumn","_id":"COL_0119","_parent":{"$ref":"ENT_0113"},"name":"description","type":"TEXT","primaryKey":false,"foreignKey":false,"unique":false,"nullable":false}]},{"_type":"ERDEntity","_id":"ENT_0120","_parent":{"$ref":"ERDM_0004"},"name":"cars","columns":[{"_type":"ERDColumn","_id":"COL_0122","_parent":{"$ref":"ENT_0120"},"name":"id","type":"INTEGER","primaryKey":true,"foreignKey":false,"unique":false,"nullable":false},{"_type":"ERDColumn","_id":"COL_0123","_parent":{"$ref":"ENT_0120"},"name":"code","type":"TEXT","primaryKey":false,"foreignKey":false,"unique":true,"nullable":false},{"_type":"ERDColumn","_id":"COL_0124","_parent":{"$ref":"ENT_0120"},"name":"title","type":"TEXT","primaryKey":false,"foreignKey":false,"unique":false,"nullable":false},{"_type":"ERDColumn","_id":"COL_0124b","_parent":{"$ref":"ENT_0120"},"name":"plate_number","type":"TEXT","primaryKey":false,"foreignKey":false,"unique":true,"nullable":false},{"_type":"ERDColumn","_id":"COL_0125","_parent":{"$ref":"ENT_0120"},"name":"zone_id","type":"INTEGER","primaryKey":false,"foreignKey":true,"unique":false,"nullable":false},{"_type":"ERDColumn","_id":"COL_0126","_parent":{"$ref":"ENT_0120"},"name":"car_class_id","type":"INTEGER","primaryKey":false,"foreignKey":true,"unique":false,"nullable":false},{"_type":"ERDColumn","_id":"COL_0127","_parent":{"$ref":"ENT_0120"},"name":"capacity","type":"INTEGER","primaryKey":false,"foreignKey":false,"unique":false,"nullable":false},{"_type":"ERDColumn","_id":"COL_0128","_parent":{"$ref":"ENT_0120"},"name":"trunk_liters","type":"INTEGER","primaryKey":false,"foreignKey":false,"unique":false,"nullable":false},{"_type":"ERDColumn","_id":"COL_0129","_parent":{"$ref":"ENT_0120"},"name":"price_per_hour","type":"INTEGER","primaryKey":false,"foreignKey":false,"unique":false,"nullable":false},{"_type":"ERDColumn","_id":"COL_0130","_parent":{"$ref":"ENT_0120"},"name":"status","type":"TEXT","primaryKey":false,"foreignKey":false,"unique":false,"nullable":false},{"_type":"ERDColumn","_id":"COL_0131","_parent":{"$ref":"ENT_0120"},"name":"description","type":"TEXT","primaryKey":false,"foreignKey":false,"unique":false,"nullable":false},{"_type":"ERDColumn","_id":"COL_0132","_parent":{"$ref":"ENT_0120"},"name":"image_path","type":"TEXT","primaryKey":false,"foreignKey":false,"unique":false,"nullable":true}]},{"_type":"ERDEntity","_id":"ENT_0133","_parent":{"$ref":"ERDM_0004"},"name":"car_features","columns":[{"_type":"ERDColumn","_id":"COL_0135","_parent":{"$ref":"ENT_0133"},"name":"car_id","type":"INTEGER","primaryKey":true,"foreignKey":true,"unique":false,"nullable":false},{"_type":"ERDColumn","_id":"COL_0136","_parent":{"$ref":"ENT_0133"},"name":"feature_id","type":"INTEGER","primaryKey":true,"foreignKey":true,"unique":false,"nullable":false}]},{"_type":"ERDEntity","_id":"ENT_0137","_parent":{"$ref":"ERDM_0004"},"name":"orders","columns":[{"_type":"ERDColumn","_id":"COL_0139","_parent":{"$ref":"ENT_0137"},"name":"id","type":"INTEGER","primaryKey":true,"foreignKey":false,"unique":false,"nullable":false},{"_type":"ERDColumn","_id":"COL_0140","_parent":{"$ref":"ENT_0137"},"name":"user_id","type":"INTEGER","primaryKey":false,"foreignKey":true,"unique":false,"nullable":false},{"_type":"ERDColumn","_id":"COL_0141","_parent":{"$ref":"ENT_0137"},"name":"car_id","type":"INTEGER","primaryKey":false,"foreignKey":true,"unique":false,"nullable":false},{"_type":"ERDColumn","_id":"COL_0142","_parent":{"$ref":"ENT_0137"},"name":"pickup_at","type":"TEXT","primaryKey":false,"foreignKey":false,"unique":false,"nullable":false},{"_type":"ERDColumn","_id":"COL_0143","_parent":{"$ref":"ENT_0137"},"name":"dropoff_at","type":"TEXT","primaryKey":false,"foreignKey":false,"unique":false,"nullable":false},{"_type":"ERDColumn","_id":"COL_0143b","_parent":{"$ref":"ENT_0137"},"name":"pickup_address","type":"TEXT","primaryKey":false,"foreignKey":false,"unique":false,"nullable":false},{"_type":"ERDColumn","_id":"COL_0143c","_parent":{"$ref":"ENT_0137"},"name":"dropoff_address","type":"TEXT","primaryKey":false,"foreignKey":false,"unique":false,"nullable":false},{"_type":"ERDColumn","_id":"COL_0144","_parent":{"$ref":"ENT_0137"},"name":"passengers_count","type":"INTEGER","primaryKey":false,"foreignKey":false,"unique":false,"nullable":false},{"_type":"ERDColumn","_id":"COL_0145","_parent":{"$ref":"ENT_0137"},"name":"status","type":"TEXT","primaryKey":false,"foreignKey":false,"unique":false,"nullable":false},{"_type":"ERDColumn","_id":"COL_0146","_parent":{"$ref":"ENT_0137"},"name":"total_price","type":"INTEGER","primaryKey":false,"foreignKey":false,"unique":false,"nullable":false},{"_type":"ERDColumn","_id":"COL_0147","_parent":{"$ref":"ENT_0137"},"name":"notes","type":"TEXT","primaryKey":false,"foreignKey":false,"unique":false,"nullable":false},{"_type":"ERDColumn","_id":"COL_0148","_parent":{"$ref":"ENT_0137"},"name":"created_at","type":"TEXT","primaryKey":false,"foreignKey":false,"unique":false,"nullable":false}]},{"_type":"ERDEntity","_id":"ENT_0149","_parent":{"$ref":"ERDM_0004"},"name":"reviews","columns":[{"_type":"ERDColumn","_id":"COL_0151","_parent":{"$ref":"ENT_0149"},"name":"id","type":"INTEGER","primaryKey":true,"foreignKey":false,"unique":false,"nullable":false},{"_type":"ERDColumn","_id":"COL_0152","_parent":{"$ref":"ENT_0149"},"name":"order_id","type":"INTEGER","primaryKey":false,"foreignKey":true,"unique":true,"nullable":false},{"_type":"ERDColumn","_id":"COL_0153","_parent":{"$ref":"ENT_0149"},"name":"user_id","type":"INTEGER","primaryKey":false,"foreignKey":true,"unique":false,"nullable":false},{"_type":"ERDColumn","_id":"COL_0154","_parent":{"$ref":"ENT_0149"},"name":"car_id","type":"INTEGER","primaryKey":false,"foreignKey":true,"unique":false,"nullable":false},{"_type":"ERDColumn","_id":"COL_0155","_parent":{"$ref":"ENT_0149"},"name":"rating","type":"INTEGER","primaryKey":false,"foreignKey":false,"unique":false,"nullable":false},{"_type":"ERDColumn","_id":"COL_0156","_parent":{"$ref":"ENT_0149"},"name":"comment","type":"TEXT","primaryKey":false,"foreignKey":false,"unique":false,"nullable":false},{"_type":"ERDColumn","_id":"COL_0157","_parent":{"$ref":"ENT_0149"},"name":"created_at","type":"TEXT","primaryKey":false,"foreignKey":false,"unique":false,"nullable":false}]},{"_type":"ERDEntity","_id":"ENT_0158","_parent":{"$ref":"ERDM_0004"},"name":"payments","columns":[{"_type":"ERDColumn","_id":"COL_0160","_parent":{"$ref":"ENT_0158"},"name":"id","type":"INTEGER","primaryKey":true,"foreignKey":false,"unique":false,"nullable":false},{"_type":"ERDColumn","_id":"COL_0161","_parent":{"$ref":"ENT_0158"},"name":"order_id","type":"INTEGER","primaryKey":false,"foreignKey":true,"unique":false,"nullable":false},{"_type":"ERDColumn","_id":"COL_0162","_parent":{"$ref":"ENT_0158"},"name":"amount","type":"INTEGER","primaryKey":false,"foreignKey":false,"unique":false,"nullable":false},{"_type":"ERDColumn","_id":"COL_0163","_parent":{"$ref":"ENT_0158"},"name":"method","type":"TEXT","primaryKey":false,"foreignKey":false,"unique":false,"nullable":false},{"_type":"ERDColumn","_id":"COL_0164","_parent":{"$ref":"ENT_0158"},"name":"status","type":"TEXT","primaryKey":false,"foreignKey":false,"unique":false,"nullable":false},{"_type":"ERDColumn","_id":"COL_0165","_parent":{"$ref":"ENT_0158"},"name":"paid_at","type":"TEXT","primaryKey":false,"foreignKey":false,"unique":false,"nullable":false}]},{"_type":"ERDEntity","_id":"ENT_0166","_parent":{"$ref":"ERDM_0004"},"name":"order_options","columns":[{"_type":"ERDColumn","_id":"COL_0168","_parent":{"$ref":"ENT_0166"},"name":"order_id","type":"INTEGER","primaryKey":true,"foreignKey":true,"unique":false,"nullable":false},{"_type":"ERDColumn","_id":"COL_0169","_parent":{"$ref":"ENT_0166"},"name":"option_id","type":"INTEGER","primaryKey":true,"foreignKey":true,"unique":false,"nullable":false},{"_type":"ERDColumn","_id":"COL_0170","_parent":{"$ref":"ENT_0166"},"name":"quantity","type":"INTEGER","primaryKey":false,"foreignKey":false,"unique":false,"nullable":false},{"_type":"ERDColumn","_id":"COL_0171","_parent":{"$ref":"ENT_0166"},"name":"hours","type":"INTEGER","primaryKey":false,"foreignKey":false,"unique":false,"nullable":false},{"_type":"ERDColumn","_id":"COL_0172","_parent":{"$ref":"ENT_0166"},"name":"price_snapshot","type":"INTEGER","primaryKey":false,"foreignKey":false,"unique":false,"nullable":false}]},{"_type":"ERDEntity","_id":"ENT_0173","_parent":{"$ref":"ERDM_0004"},"name":"order_services","columns":[{"_type":"ERDColumn","_id":"COL_0175","_parent":{"$ref":"ENT_0173"},"name":"order_id","type":"INTEGER","primaryKey":true,"foreignKey":true,"unique":false,"nullable":false},{"_type":"ERDColumn","_id":"COL_0176","_parent":{"$ref":"ENT_0173"},"name":"service_id","type":"INTEGER","primaryKey":true,"foreignKey":true,"unique":false,"nullable":false},{"_type":"ERDColumn","_id":"COL_0177","_parent":{"$ref":"ENT_0173"},"name":"quantity","type":"INTEGER","primaryKey":false,"foreignKey":false,"unique":false,"nullable":false},{"_type":"ERDColumn","_id":"COL_0178","_parent":{"$ref":"ENT_0173"},"name":"price_snapshot","type":"INTEGER","primaryKey":false,"foreignKey":false,"unique":false,"nullable":false}]},{"_type":"ERDRelationship","_id":"REL_0179","_parent":{"$ref":"ENT_0083"},"name":"базирует","end1":{"$ref":"ERDRelationshipEnd","_id":"RELE_0180","reference":{"$ref":"ENT_0083"},"cardinality":"1"},"end2":{"$ref":"ERDRelationshipEnd","_id":"RELE_0181","reference":{"$ref":"ENT_0120"},"cardinality":"0..*"}},{"_type":"ERDRelationship","_id":"REL_0183","_parent":{"$ref":"ENT_0093"},"name":"классифицирует","end1":{"$ref":"ERDRelationshipEnd","_id":"RELE_0184","reference":{"$ref":"ENT_0093"},"cardinality":"1"},"end2":{"$ref":"ERDRelationshipEnd","_id":"RELE_0185","reference":{"$ref":"ENT_0120"},"cardinality":"0..*"}},{"_type":"ERDRelationship","_id":"REL_0187","_parent":{"$ref":"ENT_0120"},"name":"имеет","end1":{"$ref":"ERDRelationshipEnd","_id":"RELE_0188","reference":{"$ref":"ENT_0120"},"cardinality":"1"},"end2":{"$ref":"ERDRelationshipEnd","_id":"RELE_0189","reference":{"$ref":"ENT_0133"},"cardinality":"0..*"}},{"_type":"ERDRelationship","_id":"REL_0191","_parent":{"$ref":"ENT_0100"},"name":"привязано","end1":{"$ref":"ERDRelationshipEnd","_id":"RELE_0192","reference":{"$ref":"ENT_0100"},"cardinality":"1"},"end2":{"$ref":"ERDRelationshipEnd","_id":"RELE_0193","reference":{"$ref":"ENT_0133"},"cardinality":"0..*"}},{"_type":"ERDRelationship","_id":"REL_0195","_parent":{"$ref":"ENT_0074"},"name":"оформляет","end1":{"$ref":"ERDRelationshipEnd","_id":"RELE_0196","reference":{"$ref":"ENT_0074"},"cardinality":"1"},"end2":{"$ref":"ERDRelationshipEnd","_id":"RELE_0197","reference":{"$ref":"ENT_0137"},"cardinality":"0..*"}},{"_type":"ERDRelationship","_id":"REL_0199","_parent":{"$ref":"ENT_0120"},"name":"назначается","end1":{"$ref":"ERDRelationshipEnd","_id":"RELE_0200","reference":{"$ref":"ENT_0120"},"cardinality":"1"},"end2":{"$ref":"ERDRelationshipEnd","_id":"RELE_0201","reference":{"$ref":"ENT_0137"},"cardinality":"0..*"}},{"_type":"ERDRelationship","_id":"REL_0203","_parent":{"$ref":"ENT_0137"},"name":"содержит","end1":{"$ref":"ERDRelationshipEnd","_id":"RELE_0204","reference":{"$ref":"ENT_0137"},"cardinality":"1"},"end2":{"$ref":"ERDRelationshipEnd","_id":"RELE_0205","reference":{"$ref":"ENT_0166"},"cardinality":"0..*"}},{"_type":"ERDRelationship","_id":"REL_0207","_parent":{"$ref":"ENT_0105"},"name":"выдаётся","end1":{"$ref":"ERDRelationshipEnd","_id":"RELE_0208","reference":{"$ref":"ENT_0105"},"cardinality":"1"},"end2":{"$ref":"ERDRelationshipEnd","_id":"RELE_0209","reference":{"$ref":"ENT_0166"},"cardinality":"0..*"}},{"_type":"ERDRelationship","_id":"REL_0211","_parent":{"$ref":"ENT_0137"},"name":"содержит","end1":{"$ref":"ERDRelationshipEnd","_id":"RELE_0212","reference":{"$ref":"ENT_0137"},"cardinality":"1"},"end2":{"$ref":"ERDRelationshipEnd","_id":"RELE_0213","reference":{"$ref":"ENT_0173"},"cardinality":"0..*"}},{"_type":"ERDRelationship","_id":"REL_0215","_parent":{"$ref":"ENT_0113"},"name":"оказывается","end1":{"$ref":"ERDRelationshipEnd","_id":"RELE_0216","reference":{"$ref":"ENT_0113"},"cardinality":"1"},"end2":{"$ref":"ERDRelationshipEnd","_id":"RELE_0217","reference":{"$ref":"ENT_0173"},"cardinality":"0..*"}},{"_type":"ERDRelationship","_id":"REL_0219","_parent":{"$ref":"ENT_0137"},"name":"оплачивается","end1":{"$ref":"ERDRelationshipEnd","_id":"RELE_0220","reference":{"$ref":"ENT_0137"},"cardinality":"1"},"end2":{"$ref":"ERDRelationshipEnd","_id":"RELE_0221","reference":{"$ref":"ENT_0158"},"cardinality":"0..*"}},{"_type":"ERDRelationship","_id":"REL_0223","_parent":{"$ref":"ENT_0137"},"name":"оценивается","end1":{"$ref":"ERDRelationshipEnd","_id":"RELE_0224","reference":{"$ref":"ENT_0137"},"cardinality":"1"},"end2":{"$ref":"ERDRelationshipEnd","_id":"RELE_0225","reference":{"$ref":"ENT_0149"},"cardinality":"0..1"}},{"_type":"ERDRelationship","_id":"REL_0227","_parent":{"$ref":"ENT_0074"},"name":"пишет","end1":{"$ref":"ERDRelationshipEnd","_id":"RELE_0228","reference":{"$ref":"ENT_0074"},"cardinality":"1"},"end2":{"$ref":"ERDRelationshipEnd","_id":"RELE_0229","reference":{"$ref":"ENT_0149"},"cardinality":"0..*"}},{"_type":"ERDRelationship","_id":"REL_0231","_parent":{"$ref":"ENT_0120"},"name":"получает","end1":{"$ref":"ERDRelationshipEnd","_id":"RELE_0232","reference":{"$ref":"ENT_0120"},"cardinality":"1"},"end2":{"$ref":"ERDRelationshipEnd","_id":"RELE_0233","reference":{"$ref":"ENT_0149"},"cardinality":"0..*"}}]}]}
+{
+  "_type": "Project",
+  "_id": "PROJ_0001",
+  "name": "Таксопарк Рома Такси",
+  "ownedElements": [
+    {
+      "_type": "UMLModel",
+      "_id": "UMLM_0002",
+      "_parent": {
+        "$ref": "PROJ_0001"
+      },
+      "name": "Модель вариантов использования",
+      "ownedElements": [
+        {
+          "_type": "UMLUseCaseDiagram",
+          "_id": "UCD_0003",
+          "_parent": {
+            "$ref": "UMLM_0002"
+          },
+          "name": "Диаграмма вариантов использования",
+          "ownedViews": [
+            {
+              "_type": "UMLActorView",
+              "_id": "ACT_GUESTV",
+              "_parent": {
+                "$ref": "UCD_0003"
+              },
+              "model": {
+                "$ref": "ACT_GUEST"
+              },
+              "left": 75,
+              "top": 160,
+              "width": 64,
+              "height": 84
+            },
+            {
+              "_type": "UMLActorView",
+              "_id": "ACT_CLIENTV",
+              "_parent": {
+                "$ref": "UCD_0003"
+              },
+              "model": {
+                "$ref": "ACT_CLIENT"
+              },
+              "left": 75,
+              "top": 420,
+              "width": 64,
+              "height": 84
+            },
+            {
+              "_type": "UMLActorView",
+              "_id": "ACT_ADMINV",
+              "_parent": {
+                "$ref": "UCD_0003"
+              },
+              "model": {
+                "$ref": "ACT_ADMIN"
+              },
+              "left": 1020,
+              "top": 290,
+              "width": 64,
+              "height": 84
+            },
+            {
+              "_type": "UMLUseCaseView",
+              "_id": "UC_1V",
+              "_parent": {
+                "$ref": "UCD_0003"
+              },
+              "model": {
+                "$ref": "UC_1"
+              },
+              "left": 290,
+              "top": 130,
+              "width": 250,
+              "height": 46
+            },
+            {
+              "_type": "UMLUseCaseView",
+              "_id": "UC_2V",
+              "_parent": {
+                "$ref": "UCD_0003"
+              },
+              "model": {
+                "$ref": "UC_2"
+              },
+              "left": 290,
+              "top": 195,
+              "width": 250,
+              "height": 46
+            },
+            {
+              "_type": "UMLUseCaseView",
+              "_id": "UC_3V",
+              "_parent": {
+                "$ref": "UCD_0003"
+              },
+              "model": {
+                "$ref": "UC_3"
+              },
+              "left": 290,
+              "top": 260,
+              "width": 250,
+              "height": 46
+            },
+            {
+              "_type": "UMLUseCaseView",
+              "_id": "UC_4V",
+              "_parent": {
+                "$ref": "UCD_0003"
+              },
+              "model": {
+                "$ref": "UC_4"
+              },
+              "left": 290,
+              "top": 360,
+              "width": 250,
+              "height": 46
+            },
+            {
+              "_type": "UMLUseCaseView",
+              "_id": "UC_5V",
+              "_parent": {
+                "$ref": "UCD_0003"
+              },
+              "model": {
+                "$ref": "UC_5"
+              },
+              "left": 290,
+              "top": 438,
+              "width": 250,
+              "height": 46
+            },
+            {
+              "_type": "UMLUseCaseView",
+              "_id": "UC_6V",
+              "_parent": {
+                "$ref": "UCD_0003"
+              },
+              "model": {
+                "$ref": "UC_6"
+              },
+              "left": 290,
+              "top": 515,
+              "width": 250,
+              "height": 46
+            },
+            {
+              "_type": "UMLUseCaseView",
+              "_id": "UC_7V",
+              "_parent": {
+                "$ref": "UCD_0003"
+              },
+              "model": {
+                "$ref": "UC_7"
+              },
+              "left": 630,
+              "top": 145,
+              "width": 250,
+              "height": 46
+            },
+            {
+              "_type": "UMLUseCaseView",
+              "_id": "UC_8V",
+              "_parent": {
+                "$ref": "UCD_0003"
+              },
+              "model": {
+                "$ref": "UC_8"
+              },
+              "left": 630,
+              "top": 220,
+              "width": 250,
+              "height": 46
+            },
+            {
+              "_type": "UMLUseCaseView",
+              "_id": "UC_9V",
+              "_parent": {
+                "$ref": "UCD_0003"
+              },
+              "model": {
+                "$ref": "UC_9"
+              },
+              "left": 630,
+              "top": 295,
+              "width": 250,
+              "height": 46
+            },
+            {
+              "_type": "UMLUseCaseView",
+              "_id": "UC_10V",
+              "_parent": {
+                "$ref": "UCD_0003"
+              },
+              "model": {
+                "$ref": "UC_10"
+              },
+              "left": 630,
+              "top": 370,
+              "width": 250,
+              "height": 46
+            },
+            {
+              "_type": "UMLUseCaseView",
+              "_id": "UC_11V",
+              "_parent": {
+                "$ref": "UCD_0003"
+              },
+              "model": {
+                "$ref": "UC_11"
+              },
+              "left": 630,
+              "top": 460,
+              "width": 250,
+              "height": 46
+            },
+            {
+              "_type": "UMLAssociationView",
+              "_id": "ASC_G1V",
+              "_parent": {
+                "$ref": "UCD_0003"
+              },
+              "model": {
+                "$ref": "ASC_G1"
+              },
+              "tail": {
+                "$ref": "ACT_GUESTV"
+              },
+              "head": {
+                "$ref": "UC_1V"
+              }
+            },
+            {
+              "_type": "UMLAssociationView",
+              "_id": "ASC_G2V",
+              "_parent": {
+                "$ref": "UCD_0003"
+              },
+              "model": {
+                "$ref": "ASC_G2"
+              },
+              "tail": {
+                "$ref": "ACT_GUESTV"
+              },
+              "head": {
+                "$ref": "UC_2V"
+              }
+            },
+            {
+              "_type": "UMLAssociationView",
+              "_id": "ASC_G3V",
+              "_parent": {
+                "$ref": "UCD_0003"
+              },
+              "model": {
+                "$ref": "ASC_G3"
+              },
+              "tail": {
+                "$ref": "ACT_GUESTV"
+              },
+              "head": {
+                "$ref": "UC_3V"
+              }
+            },
+            {
+              "_type": "UMLAssociationView",
+              "_id": "ASC_C4V",
+              "_parent": {
+                "$ref": "UCD_0003"
+              },
+              "model": {
+                "$ref": "ASC_C4"
+              },
+              "tail": {
+                "$ref": "ACT_CLIENTV"
+              },
+              "head": {
+                "$ref": "UC_4V"
+              }
+            },
+            {
+              "_type": "UMLAssociationView",
+              "_id": "ASC_C5V",
+              "_parent": {
+                "$ref": "UCD_0003"
+              },
+              "model": {
+                "$ref": "ASC_C5"
+              },
+              "tail": {
+                "$ref": "ACT_CLIENTV"
+              },
+              "head": {
+                "$ref": "UC_5V"
+              }
+            },
+            {
+              "_type": "UMLAssociationView",
+              "_id": "ASC_C6V",
+              "_parent": {
+                "$ref": "UCD_0003"
+              },
+              "model": {
+                "$ref": "ASC_C6"
+              },
+              "tail": {
+                "$ref": "ACT_CLIENTV"
+              },
+              "head": {
+                "$ref": "UC_6V"
+              }
+            },
+            {
+              "_type": "UMLAssociationView",
+              "_id": "ASC_A7V",
+              "_parent": {
+                "$ref": "UCD_0003"
+              },
+              "model": {
+                "$ref": "ASC_A7"
+              },
+              "tail": {
+                "$ref": "ACT_ADMINV"
+              },
+              "head": {
+                "$ref": "UC_7V"
+              }
+            },
+            {
+              "_type": "UMLAssociationView",
+              "_id": "ASC_A8V",
+              "_parent": {
+                "$ref": "UCD_0003"
+              },
+              "model": {
+                "$ref": "ASC_A8"
+              },
+              "tail": {
+                "$ref": "ACT_ADMINV"
+              },
+              "head": {
+                "$ref": "UC_8V"
+              }
+            },
+            {
+              "_type": "UMLAssociationView",
+              "_id": "ASC_A9V",
+              "_parent": {
+                "$ref": "UCD_0003"
+              },
+              "model": {
+                "$ref": "ASC_A9"
+              },
+              "tail": {
+                "$ref": "ACT_ADMINV"
+              },
+              "head": {
+                "$ref": "UC_9V"
+              }
+            },
+            {
+              "_type": "UMLAssociationView",
+              "_id": "ASC_A10V",
+              "_parent": {
+                "$ref": "UCD_0003"
+              },
+              "model": {
+                "$ref": "ASC_A10"
+              },
+              "tail": {
+                "$ref": "ACT_ADMINV"
+              },
+              "head": {
+                "$ref": "UC_10V"
+              }
+            },
+            {
+              "_type": "UMLGeneralizationView",
+              "_id": "GEN_CGV",
+              "_parent": {
+                "$ref": "UCD_0003"
+              },
+              "model": {
+                "$ref": "GEN_CG"
+              },
+              "tail": {
+                "$ref": "ACT_CLIENTV"
+              },
+              "head": {
+                "$ref": "ACT_GUESTV"
+              }
+            },
+            {
+              "_type": "UMLIncludeView",
+              "_id": "INC_CHECKV",
+              "_parent": {
+                "$ref": "UCD_0003"
+              },
+              "model": {
+                "$ref": "INC_CHECK"
+              },
+              "tail": {
+                "$ref": "UC_4V"
+              },
+              "head": {
+                "$ref": "UC_11V"
+              }
+            }
+          ]
+        },
+        {
+          "_type": "UMLActor",
+          "_id": "ACT_GUEST",
+          "_parent": {
+            "$ref": "UMLM_0002"
+          },
+          "name": "Посетитель"
+        },
+        {
+          "_type": "UMLActor",
+          "_id": "ACT_CLIENT",
+          "_parent": {
+            "$ref": "UMLM_0002"
+          },
+          "name": "Пассажир"
+        },
+        {
+          "_type": "UMLActor",
+          "_id": "ACT_ADMIN",
+          "_parent": {
+            "$ref": "UMLM_0002"
+          },
+          "name": "Диспетчер (Рома)"
+        },
+        {
+          "_type": "UMLUseCase",
+          "_id": "UC_1",
+          "_parent": {
+            "$ref": "UMLM_0002"
+          },
+          "name": "Просмотр главной и тарифов"
+        },
+        {
+          "_type": "UMLUseCase",
+          "_id": "UC_2",
+          "_parent": {
+            "$ref": "UMLM_0002"
+          },
+          "name": "Поиск и фильтр автопарка"
+        },
+        {
+          "_type": "UMLUseCase",
+          "_id": "UC_3",
+          "_parent": {
+            "$ref": "UMLM_0002"
+          },
+          "name": "Регистрация и вход"
+        },
+        {
+          "_type": "UMLUseCase",
+          "_id": "UC_4",
+          "_parent": {
+            "$ref": "UMLM_0002"
+          },
+          "name": "Оформление заказа такси"
+        },
+        {
+          "_type": "UMLUseCase",
+          "_id": "UC_5",
+          "_parent": {
+            "$ref": "UMLM_0002"
+          },
+          "name": "Личный кабинет и отмена"
+        },
+        {
+          "_type": "UMLUseCase",
+          "_id": "UC_6",
+          "_parent": {
+            "$ref": "UMLM_0002"
+          },
+          "name": "Публикация отзыва"
+        },
+        {
+          "_type": "UMLUseCase",
+          "_id": "UC_7",
+          "_parent": {
+            "$ref": "UMLM_0002"
+          },
+          "name": "Просмотр статистики парка"
+        },
+        {
+          "_type": "UMLUseCase",
+          "_id": "UC_8",
+          "_parent": {
+            "$ref": "UMLM_0002"
+          },
+          "name": "Смена статуса заказа"
+        },
+        {
+          "_type": "UMLUseCase",
+          "_id": "UC_9",
+          "_parent": {
+            "$ref": "UMLM_0002"
+          },
+          "name": "Смена статуса авто"
+        },
+        {
+          "_type": "UMLUseCase",
+          "_id": "UC_10",
+          "_parent": {
+            "$ref": "UMLM_0002"
+          },
+          "name": "Добавление автомобиля"
+        },
+        {
+          "_type": "UMLUseCase",
+          "_id": "UC_11",
+          "_parent": {
+            "$ref": "UMLM_0002"
+          },
+          "name": "Проверка статуса и мест авто"
+        },
+        {
+          "_type": "UMLAssociation",
+          "_id": "ASC_G1",
+          "_parent": {
+            "$ref": "ACT_GUEST"
+          },
+          "end1": {
+            "_type": "UMLAssociationEnd",
+            "_id": "AE1_0",
+            "reference": {
+              "$ref": "ACT_GUEST"
+            }
+          },
+          "end2": {
+            "_type": "UMLAssociationEnd",
+            "_id": "AE2_0",
+            "reference": {
+              "$ref": "UC_1"
+            }
+          }
+        },
+        {
+          "_type": "UMLAssociation",
+          "_id": "ASC_G2",
+          "_parent": {
+            "$ref": "ACT_GUEST"
+          },
+          "end1": {
+            "_type": "UMLAssociationEnd",
+            "_id": "AE1_1",
+            "reference": {
+              "$ref": "ACT_GUEST"
+            }
+          },
+          "end2": {
+            "_type": "UMLAssociationEnd",
+            "_id": "AE2_1",
+            "reference": {
+              "$ref": "UC_2"
+            }
+          }
+        },
+        {
+          "_type": "UMLAssociation",
+          "_id": "ASC_G3",
+          "_parent": {
+            "$ref": "ACT_GUEST"
+          },
+          "end1": {
+            "_type": "UMLAssociationEnd",
+            "_id": "AE1_2",
+            "reference": {
+              "$ref": "ACT_GUEST"
+            }
+          },
+          "end2": {
+            "_type": "UMLAssociationEnd",
+            "_id": "AE2_2",
+            "reference": {
+              "$ref": "UC_3"
+            }
+          }
+        },
+        {
+          "_type": "UMLAssociation",
+          "_id": "ASC_C4",
+          "_parent": {
+            "$ref": "ACT_CLIENT"
+          },
+          "end1": {
+            "_type": "UMLAssociationEnd",
+            "_id": "AE1_3",
+            "reference": {
+              "$ref": "ACT_CLIENT"
+            }
+          },
+          "end2": {
+            "_type": "UMLAssociationEnd",
+            "_id": "AE2_3",
+            "reference": {
+              "$ref": "UC_4"
+            }
+          }
+        },
+        {
+          "_type": "UMLAssociation",
+          "_id": "ASC_C5",
+          "_parent": {
+            "$ref": "ACT_CLIENT"
+          },
+          "end1": {
+            "_type": "UMLAssociationEnd",
+            "_id": "AE1_4",
+            "reference": {
+              "$ref": "ACT_CLIENT"
+            }
+          },
+          "end2": {
+            "_type": "UMLAssociationEnd",
+            "_id": "AE2_4",
+            "reference": {
+              "$ref": "UC_5"
+            }
+          }
+        },
+        {
+          "_type": "UMLAssociation",
+          "_id": "ASC_C6",
+          "_parent": {
+            "$ref": "ACT_CLIENT"
+          },
+          "end1": {
+            "_type": "UMLAssociationEnd",
+            "_id": "AE1_5",
+            "reference": {
+              "$ref": "ACT_CLIENT"
+            }
+          },
+          "end2": {
+            "_type": "UMLAssociationEnd",
+            "_id": "AE2_5",
+            "reference": {
+              "$ref": "UC_6"
+            }
+          }
+        },
+        {
+          "_type": "UMLAssociation",
+          "_id": "ASC_A7",
+          "_parent": {
+            "$ref": "ACT_ADMIN"
+          },
+          "end1": {
+            "_type": "UMLAssociationEnd",
+            "_id": "AE1_6",
+            "reference": {
+              "$ref": "ACT_ADMIN"
+            }
+          },
+          "end2": {
+            "_type": "UMLAssociationEnd",
+            "_id": "AE2_6",
+            "reference": {
+              "$ref": "UC_7"
+            }
+          }
+        },
+        {
+          "_type": "UMLAssociation",
+          "_id": "ASC_A8",
+          "_parent": {
+            "$ref": "ACT_ADMIN"
+          },
+          "end1": {
+            "_type": "UMLAssociationEnd",
+            "_id": "AE1_7",
+            "reference": {
+              "$ref": "ACT_ADMIN"
+            }
+          },
+          "end2": {
+            "_type": "UMLAssociationEnd",
+            "_id": "AE2_7",
+            "reference": {
+              "$ref": "UC_8"
+            }
+          }
+        },
+        {
+          "_type": "UMLAssociation",
+          "_id": "ASC_A9",
+          "_parent": {
+            "$ref": "ACT_ADMIN"
+          },
+          "end1": {
+            "_type": "UMLAssociationEnd",
+            "_id": "AE1_8",
+            "reference": {
+              "$ref": "ACT_ADMIN"
+            }
+          },
+          "end2": {
+            "_type": "UMLAssociationEnd",
+            "_id": "AE2_8",
+            "reference": {
+              "$ref": "UC_9"
+            }
+          }
+        },
+        {
+          "_type": "UMLAssociation",
+          "_id": "ASC_A10",
+          "_parent": {
+            "$ref": "ACT_ADMIN"
+          },
+          "end1": {
+            "_type": "UMLAssociationEnd",
+            "_id": "AE1_9",
+            "reference": {
+              "$ref": "ACT_ADMIN"
+            }
+          },
+          "end2": {
+            "_type": "UMLAssociationEnd",
+            "_id": "AE2_9",
+            "reference": {
+              "$ref": "UC_10"
+            }
+          }
+        },
+        {
+          "_type": "UMLGeneralization",
+          "_id": "GEN_CG",
+          "_parent": {
+            "$ref": "ACT_CLIENT"
+          },
+          "source": {
+            "$ref": "ACT_CLIENT"
+          },
+          "target": {
+            "$ref": "ACT_GUEST"
+          }
+        },
+        {
+          "_type": "UMLInclude",
+          "_id": "INC_CHECK",
+          "_parent": {
+            "$ref": "UC_4"
+          },
+          "source": {
+            "$ref": "UC_4"
+          },
+          "target": {
+            "$ref": "UC_11"
+          }
+        }
+      ]
+    },
+    {
+      "_type": "ERDDataModel",
+      "_id": "ERDM_0004",
+      "_parent": {
+        "$ref": "PROJ_0001"
+      },
+      "name": "Модель базы данных",
+      "ownedElements": [
+        {
+          "_type": "ERDDiagram",
+          "_id": "ERDD_0005",
+          "_parent": {
+            "$ref": "ERDM_0004"
+          },
+          "name": "ER-диаграмма базы данных",
+          "ownedViews": [
+            {
+              "_type": "ERDEntityView",
+              "_id": "ENT_TARIFFSV",
+              "_parent": {
+                "$ref": "ERDD_0005"
+              },
+              "model": {
+                "$ref": "ENT_TARIFFS"
+              },
+              "left": 60,
+              "top": 90,
+              "width": 290,
+              "height": 145
+            },
+            {
+              "_type": "ERDEntityView",
+              "_id": "ENT_CARSV",
+              "_parent": {
+                "$ref": "ERDD_0005"
+              },
+              "model": {
+                "$ref": "ENT_CARS"
+              },
+              "left": 435,
+              "top": 90,
+              "width": 310,
+              "height": 210
+            },
+            {
+              "_type": "ERDEntityView",
+              "_id": "ENT_USERSV",
+              "_parent": {
+                "$ref": "ERDD_0005"
+              },
+              "model": {
+                "$ref": "ENT_USERS"
+              },
+              "left": 835,
+              "top": 90,
+              "width": 305,
+              "height": 190
+            },
+            {
+              "_type": "ERDEntityView",
+              "_id": "ENT_ORDERSV",
+              "_parent": {
+                "$ref": "ERDD_0005"
+              },
+              "model": {
+                "$ref": "ENT_ORDERS"
+              },
+              "left": 425,
+              "top": 405,
+              "width": 330,
+              "height": 310
+            },
+            {
+              "_type": "ERDEntityView",
+              "_id": "ENT_REVIEWSV",
+              "_parent": {
+                "$ref": "ERDD_0005"
+              },
+              "model": {
+                "$ref": "ENT_REVIEWS"
+              },
+              "left": 835,
+              "top": 455,
+              "width": 305,
+              "height": 175
+            },
+            {
+              "_type": "ERDRelationshipView",
+              "_id": "REL_TCV",
+              "_parent": {
+                "$ref": "ERDD_0005"
+              },
+              "model": {
+                "$ref": "REL_TC"
+              },
+              "tail": {
+                "$ref": "ENT_TARIFFSV"
+              },
+              "head": {
+                "$ref": "ENT_CARSV"
+              }
+            },
+            {
+              "_type": "ERDRelationshipView",
+              "_id": "REL_COV",
+              "_parent": {
+                "$ref": "ERDD_0005"
+              },
+              "model": {
+                "$ref": "REL_CO"
+              },
+              "tail": {
+                "$ref": "ENT_CARSV"
+              },
+              "head": {
+                "$ref": "ENT_ORDERSV"
+              }
+            },
+            {
+              "_type": "ERDRelationshipView",
+              "_id": "REL_UOV",
+              "_parent": {
+                "$ref": "ERDD_0005"
+              },
+              "model": {
+                "$ref": "REL_UO"
+              },
+              "tail": {
+                "$ref": "ENT_USERSV"
+              },
+              "head": {
+                "$ref": "ENT_ORDERSV"
+              }
+            },
+            {
+              "_type": "ERDRelationshipView",
+              "_id": "REL_URV",
+              "_parent": {
+                "$ref": "ERDD_0005"
+              },
+              "model": {
+                "$ref": "REL_UR"
+              },
+              "tail": {
+                "$ref": "ENT_USERSV"
+              },
+              "head": {
+                "$ref": "ENT_REVIEWSV"
+              }
+            },
+            {
+              "_type": "ERDRelationshipView",
+              "_id": "REL_ORV",
+              "_parent": {
+                "$ref": "ERDD_0005"
+              },
+              "model": {
+                "$ref": "REL_OR"
+              },
+              "tail": {
+                "$ref": "ENT_ORDERSV"
+              },
+              "head": {
+                "$ref": "ENT_REVIEWSV"
+              }
+            }
+          ]
+        },
+        {
+          "_type": "ERDEntity",
+          "_id": "ENT_TARIFFS",
+          "_parent": {
+            "$ref": "ERDM_0004"
+          },
+          "name": "tariffs",
+          "columns": [
+            {
+              "_type": "ERDColumn",
+              "_id": "ENT_TARIFFS_C0",
+              "_parent": {
+                "$ref": "ENT_TARIFFS"
+              },
+              "name": "id",
+              "type": "INTEGER",
+              "primaryKey": true,
+              "foreignKey": false,
+              "unique": false,
+              "nullable": false
+            },
+            {
+              "_type": "ERDColumn",
+              "_id": "ENT_TARIFFS_C1",
+              "_parent": {
+                "$ref": "ENT_TARIFFS"
+              },
+              "name": "name",
+              "type": "TEXT",
+              "primaryKey": false,
+              "foreignKey": false,
+              "unique": true,
+              "nullable": false
+            },
+            {
+              "_type": "ERDColumn",
+              "_id": "ENT_TARIFFS_C2",
+              "_parent": {
+                "$ref": "ENT_TARIFFS"
+              },
+              "name": "base_price",
+              "type": "INTEGER",
+              "primaryKey": false,
+              "foreignKey": false,
+              "unique": false,
+              "nullable": false
+            },
+            {
+              "_type": "ERDColumn",
+              "_id": "ENT_TARIFFS_C3",
+              "_parent": {
+                "$ref": "ENT_TARIFFS"
+              },
+              "name": "price_per_km",
+              "type": "INTEGER",
+              "primaryKey": false,
+              "foreignKey": false,
+              "unique": false,
+              "nullable": false
+            },
+            {
+              "_type": "ERDColumn",
+              "_id": "ENT_TARIFFS_C4",
+              "_parent": {
+                "$ref": "ENT_TARIFFS"
+              },
+              "name": "description",
+              "type": "TEXT",
+              "primaryKey": false,
+              "foreignKey": false,
+              "unique": false,
+              "nullable": false
+            }
+          ]
+        },
+        {
+          "_type": "ERDEntity",
+          "_id": "ENT_CARS",
+          "_parent": {
+            "$ref": "ERDM_0004"
+          },
+          "name": "cars",
+          "columns": [
+            {
+              "_type": "ERDColumn",
+              "_id": "ENT_CARS_C0",
+              "_parent": {
+                "$ref": "ENT_CARS"
+              },
+              "name": "id",
+              "type": "INTEGER",
+              "primaryKey": true,
+              "foreignKey": false,
+              "unique": false,
+              "nullable": false
+            },
+            {
+              "_type": "ERDColumn",
+              "_id": "ENT_CARS_C1",
+              "_parent": {
+                "$ref": "ENT_CARS"
+              },
+              "name": "tariff_id",
+              "type": "INTEGER",
+              "primaryKey": false,
+              "foreignKey": true,
+              "unique": false,
+              "nullable": false
+            },
+            {
+              "_type": "ERDColumn",
+              "_id": "ENT_CARS_C2",
+              "_parent": {
+                "$ref": "ENT_CARS"
+              },
+              "name": "brand_model",
+              "type": "TEXT",
+              "primaryKey": false,
+              "foreignKey": false,
+              "unique": false,
+              "nullable": false
+            },
+            {
+              "_type": "ERDColumn",
+              "_id": "ENT_CARS_C3",
+              "_parent": {
+                "$ref": "ENT_CARS"
+              },
+              "name": "plate_number",
+              "type": "TEXT",
+              "primaryKey": false,
+              "foreignKey": false,
+              "unique": true,
+              "nullable": false
+            },
+            {
+              "_type": "ERDColumn",
+              "_id": "ENT_CARS_C4",
+              "_parent": {
+                "$ref": "ENT_CARS"
+              },
+              "name": "driver_name",
+              "type": "TEXT",
+              "primaryKey": false,
+              "foreignKey": false,
+              "unique": false,
+              "nullable": false
+            },
+            {
+              "_type": "ERDColumn",
+              "_id": "ENT_CARS_C5",
+              "_parent": {
+                "$ref": "ENT_CARS"
+              },
+              "name": "seats",
+              "type": "INTEGER",
+              "primaryKey": false,
+              "foreignKey": false,
+              "unique": false,
+              "nullable": false
+            },
+            {
+              "_type": "ERDColumn",
+              "_id": "ENT_CARS_C6",
+              "_parent": {
+                "$ref": "ENT_CARS"
+              },
+              "name": "status",
+              "type": "TEXT",
+              "primaryKey": false,
+              "foreignKey": false,
+              "unique": false,
+              "nullable": false
+            },
+            {
+              "_type": "ERDColumn",
+              "_id": "ENT_CARS_C7",
+              "_parent": {
+                "$ref": "ENT_CARS"
+              },
+              "name": "image_path",
+              "type": "TEXT",
+              "primaryKey": false,
+              "foreignKey": false,
+              "unique": false,
+              "nullable": false
+            }
+          ]
+        },
+        {
+          "_type": "ERDEntity",
+          "_id": "ENT_USERS",
+          "_parent": {
+            "$ref": "ERDM_0004"
+          },
+          "name": "users",
+          "columns": [
+            {
+              "_type": "ERDColumn",
+              "_id": "ENT_USERS_C0",
+              "_parent": {
+                "$ref": "ENT_USERS"
+              },
+              "name": "id",
+              "type": "INTEGER",
+              "primaryKey": true,
+              "foreignKey": false,
+              "unique": false,
+              "nullable": false
+            },
+            {
+              "_type": "ERDColumn",
+              "_id": "ENT_USERS_C1",
+              "_parent": {
+                "$ref": "ENT_USERS"
+              },
+              "name": "full_name",
+              "type": "TEXT",
+              "primaryKey": false,
+              "foreignKey": false,
+              "unique": false,
+              "nullable": false
+            },
+            {
+              "_type": "ERDColumn",
+              "_id": "ENT_USERS_C2",
+              "_parent": {
+                "$ref": "ENT_USERS"
+              },
+              "name": "email",
+              "type": "TEXT",
+              "primaryKey": false,
+              "foreignKey": false,
+              "unique": true,
+              "nullable": false
+            },
+            {
+              "_type": "ERDColumn",
+              "_id": "ENT_USERS_C3",
+              "_parent": {
+                "$ref": "ENT_USERS"
+              },
+              "name": "phone",
+              "type": "TEXT",
+              "primaryKey": false,
+              "foreignKey": false,
+              "unique": false,
+              "nullable": false
+            },
+            {
+              "_type": "ERDColumn",
+              "_id": "ENT_USERS_C4",
+              "_parent": {
+                "$ref": "ENT_USERS"
+              },
+              "name": "password_hash",
+              "type": "TEXT",
+              "primaryKey": false,
+              "foreignKey": false,
+              "unique": false,
+              "nullable": false
+            },
+            {
+              "_type": "ERDColumn",
+              "_id": "ENT_USERS_C5",
+              "_parent": {
+                "$ref": "ENT_USERS"
+              },
+              "name": "role",
+              "type": "TEXT",
+              "primaryKey": false,
+              "foreignKey": false,
+              "unique": false,
+              "nullable": false
+            },
+            {
+              "_type": "ERDColumn",
+              "_id": "ENT_USERS_C6",
+              "_parent": {
+                "$ref": "ENT_USERS"
+              },
+              "name": "created_at",
+              "type": "TEXT",
+              "primaryKey": false,
+              "foreignKey": false,
+              "unique": false,
+              "nullable": false
+            }
+          ]
+        },
+        {
+          "_type": "ERDEntity",
+          "_id": "ENT_ORDERS",
+          "_parent": {
+            "$ref": "ERDM_0004"
+          },
+          "name": "orders",
+          "columns": [
+            {
+              "_type": "ERDColumn",
+              "_id": "ENT_ORDERS_C0",
+              "_parent": {
+                "$ref": "ENT_ORDERS"
+              },
+              "name": "id",
+              "type": "INTEGER",
+              "primaryKey": true,
+              "foreignKey": false,
+              "unique": false,
+              "nullable": false
+            },
+            {
+              "_type": "ERDColumn",
+              "_id": "ENT_ORDERS_C1",
+              "_parent": {
+                "$ref": "ENT_ORDERS"
+              },
+              "name": "user_id",
+              "type": "INTEGER",
+              "primaryKey": false,
+              "foreignKey": true,
+              "unique": false,
+              "nullable": false
+            },
+            {
+              "_type": "ERDColumn",
+              "_id": "ENT_ORDERS_C2",
+              "_parent": {
+                "$ref": "ENT_ORDERS"
+              },
+              "name": "car_id",
+              "type": "INTEGER",
+              "primaryKey": false,
+              "foreignKey": true,
+              "unique": false,
+              "nullable": false
+            },
+            {
+              "_type": "ERDColumn",
+              "_id": "ENT_ORDERS_C3",
+              "_parent": {
+                "$ref": "ENT_ORDERS"
+              },
+              "name": "from_address",
+              "type": "TEXT",
+              "primaryKey": false,
+              "foreignKey": false,
+              "unique": false,
+              "nullable": false
+            },
+            {
+              "_type": "ERDColumn",
+              "_id": "ENT_ORDERS_C4",
+              "_parent": {
+                "$ref": "ENT_ORDERS"
+              },
+              "name": "to_address",
+              "type": "TEXT",
+              "primaryKey": false,
+              "foreignKey": false,
+              "unique": false,
+              "nullable": false
+            },
+            {
+              "_type": "ERDColumn",
+              "_id": "ENT_ORDERS_C5",
+              "_parent": {
+                "$ref": "ENT_ORDERS"
+              },
+              "name": "distance_km",
+              "type": "INTEGER",
+              "primaryKey": false,
+              "foreignKey": false,
+              "unique": false,
+              "nullable": false
+            },
+            {
+              "_type": "ERDColumn",
+              "_id": "ENT_ORDERS_C6",
+              "_parent": {
+                "$ref": "ENT_ORDERS"
+              },
+              "name": "passengers",
+              "type": "INTEGER",
+              "primaryKey": false,
+              "foreignKey": false,
+              "unique": false,
+              "nullable": false
+            },
+            {
+              "_type": "ERDColumn",
+              "_id": "ENT_ORDERS_C7",
+              "_parent": {
+                "$ref": "ENT_ORDERS"
+              },
+              "name": "payment_method",
+              "type": "TEXT",
+              "primaryKey": false,
+              "foreignKey": false,
+              "unique": false,
+              "nullable": false
+            },
+            {
+              "_type": "ERDColumn",
+              "_id": "ENT_ORDERS_C8",
+              "_parent": {
+                "$ref": "ENT_ORDERS"
+              },
+              "name": "total_price",
+              "type": "INTEGER",
+              "primaryKey": false,
+              "foreignKey": false,
+              "unique": false,
+              "nullable": false
+            },
+            {
+              "_type": "ERDColumn",
+              "_id": "ENT_ORDERS_C9",
+              "_parent": {
+                "$ref": "ENT_ORDERS"
+              },
+              "name": "status",
+              "type": "TEXT",
+              "primaryKey": false,
+              "foreignKey": false,
+              "unique": false,
+              "nullable": false
+            },
+            {
+              "_type": "ERDColumn",
+              "_id": "ENT_ORDERS_C10",
+              "_parent": {
+                "$ref": "ENT_ORDERS"
+              },
+              "name": "comment",
+              "type": "TEXT",
+              "primaryKey": false,
+              "foreignKey": false,
+              "unique": false,
+              "nullable": false
+            },
+            {
+              "_type": "ERDColumn",
+              "_id": "ENT_ORDERS_C11",
+              "_parent": {
+                "$ref": "ENT_ORDERS"
+              },
+              "name": "created_at",
+              "type": "TEXT",
+              "primaryKey": false,
+              "foreignKey": false,
+              "unique": false,
+              "nullable": false
+            }
+          ]
+        },
+        {
+          "_type": "ERDEntity",
+          "_id": "ENT_REVIEWS",
+          "_parent": {
+            "$ref": "ERDM_0004"
+          },
+          "name": "reviews",
+          "columns": [
+            {
+              "_type": "ERDColumn",
+              "_id": "ENT_REVIEWS_C0",
+              "_parent": {
+                "$ref": "ENT_REVIEWS"
+              },
+              "name": "id",
+              "type": "INTEGER",
+              "primaryKey": true,
+              "foreignKey": false,
+              "unique": false,
+              "nullable": false
+            },
+            {
+              "_type": "ERDColumn",
+              "_id": "ENT_REVIEWS_C1",
+              "_parent": {
+                "$ref": "ENT_REVIEWS"
+              },
+              "name": "order_id",
+              "type": "INTEGER",
+              "primaryKey": false,
+              "foreignKey": true,
+              "unique": true,
+              "nullable": false
+            },
+            {
+              "_type": "ERDColumn",
+              "_id": "ENT_REVIEWS_C2",
+              "_parent": {
+                "$ref": "ENT_REVIEWS"
+              },
+              "name": "user_id",
+              "type": "INTEGER",
+              "primaryKey": false,
+              "foreignKey": true,
+              "unique": false,
+              "nullable": false
+            },
+            {
+              "_type": "ERDColumn",
+              "_id": "ENT_REVIEWS_C3",
+              "_parent": {
+                "$ref": "ENT_REVIEWS"
+              },
+              "name": "rating",
+              "type": "INTEGER",
+              "primaryKey": false,
+              "foreignKey": false,
+              "unique": false,
+              "nullable": false
+            },
+            {
+              "_type": "ERDColumn",
+              "_id": "ENT_REVIEWS_C4",
+              "_parent": {
+                "$ref": "ENT_REVIEWS"
+              },
+              "name": "comment",
+              "type": "TEXT",
+              "primaryKey": false,
+              "foreignKey": false,
+              "unique": false,
+              "nullable": false
+            },
+            {
+              "_type": "ERDColumn",
+              "_id": "ENT_REVIEWS_C5",
+              "_parent": {
+                "$ref": "ENT_REVIEWS"
+              },
+              "name": "created_at",
+              "type": "TEXT",
+              "primaryKey": false,
+              "foreignKey": false,
+              "unique": false,
+              "nullable": false
+            }
+          ]
+        },
+        {
+          "_type": "ERDRelationship",
+          "_id": "REL_TC",
+          "_parent": {
+            "$ref": "ENT_TARIFFS"
+          },
+          "name": "классифицирует",
+          "end1": {
+            "_type": "ERDRelationshipEnd",
+            "_id": "REL_TC_E1",
+            "reference": {
+              "$ref": "ENT_TARIFFS"
+            },
+            "cardinality": "1"
+          },
+          "end2": {
+            "_type": "ERDRelationshipEnd",
+            "_id": "REL_TC_E2",
+            "reference": {
+              "$ref": "ENT_CARS"
+            },
+            "cardinality": "0..*"
+          }
+        },
+        {
+          "_type": "ERDRelationship",
+          "_id": "REL_CO",
+          "_parent": {
+            "$ref": "ENT_CARS"
+          },
+          "name": "назначается",
+          "end1": {
+            "_type": "ERDRelationshipEnd",
+            "_id": "REL_CO_E1",
+            "reference": {
+              "$ref": "ENT_CARS"
+            },
+            "cardinality": "1"
+          },
+          "end2": {
+            "_type": "ERDRelationshipEnd",
+            "_id": "REL_CO_E2",
+            "reference": {
+              "$ref": "ENT_ORDERS"
+            },
+            "cardinality": "0..*"
+          }
+        },
+        {
+          "_type": "ERDRelationship",
+          "_id": "REL_UO",
+          "_parent": {
+            "$ref": "ENT_USERS"
+          },
+          "name": "оформляет",
+          "end1": {
+            "_type": "ERDRelationshipEnd",
+            "_id": "REL_UO_E1",
+            "reference": {
+              "$ref": "ENT_USERS"
+            },
+            "cardinality": "1"
+          },
+          "end2": {
+            "_type": "ERDRelationshipEnd",
+            "_id": "REL_UO_E2",
+            "reference": {
+              "$ref": "ENT_ORDERS"
+            },
+            "cardinality": "0..*"
+          }
+        },
+        {
+          "_type": "ERDRelationship",
+          "_id": "REL_UR",
+          "_parent": {
+            "$ref": "ENT_USERS"
+          },
+          "name": "пишет",
+          "end1": {
+            "_type": "ERDRelationshipEnd",
+            "_id": "REL_UR_E1",
+            "reference": {
+              "$ref": "ENT_USERS"
+            },
+            "cardinality": "1"
+          },
+          "end2": {
+            "_type": "ERDRelationshipEnd",
+            "_id": "REL_UR_E2",
+            "reference": {
+              "$ref": "ENT_REVIEWS"
+            },
+            "cardinality": "0..*"
+          }
+        },
+        {
+          "_type": "ERDRelationship",
+          "_id": "REL_OR",
+          "_parent": {
+            "$ref": "ENT_ORDERS"
+          },
+          "name": "оценивается",
+          "end1": {
+            "_type": "ERDRelationshipEnd",
+            "_id": "REL_OR_E1",
+            "reference": {
+              "$ref": "ENT_ORDERS"
+            },
+            "cardinality": "1"
+          },
+          "end2": {
+            "_type": "ERDRelationshipEnd",
+            "_id": "REL_OR_E2",
+            "reference": {
+              "$ref": "ENT_REVIEWS"
+            },
+            "cardinality": "0..1"
+          }
+        }
+      ]
+    }
+  ]
+}

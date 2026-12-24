@@ -1,641 +1,347 @@
+import base64
+import hashlib
+import hmac
+import json
+import mimetypes
 import os
 import sqlite3
-from datetime import date, datetime, timedelta
-from functools import wraps
+import urllib.parse
+from http import cookies
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
-try:
-    from flask import Flask, flash, g, jsonify, redirect, render_template, request, session, url_for
-    from werkzeug.security import check_password_hash, generate_password_hash
-except ImportError:
-    from mini_flask import (
-        Flask,
-        check_password_hash,
-        flash,
-        g,
-        generate_password_hash,
-        jsonify,
-        redirect,
-        render_template,
-        request,
-        session,
-        url_for,
-    )
+import db
+import views
 
-from db.init_db import DB_PATH, get_connection, init_database
-from db import queries
-from project_api import load_extra, road_weather
-
-app = Flask(__name__)
-app.secret_key = os.environ.get("TAXI_SECRET_KEY", "roma-taxi-local-key-2026")
-
-init_database(reset=False)
+SECRET_KEY = b"roma-taxi-simple-key-2026"
+STATIC_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "static")
 
 
-def get_db():
-    if "db" not in g:
-        g.db = get_connection(DB_PATH)
-    return g.db
+def sign_session(data: dict) -> str:
+    raw = json.dumps(data, ensure_ascii=False, separators=(",", ":")).encode("utf-8")
+    b64 = base64.urlsafe_b64encode(raw).decode("ascii").rstrip("=")
+    sig = hmac.new(SECRET_KEY, b64.encode("ascii"), hashlib.sha256).hexdigest()
+    return f"taxi_sess={b64}.{sig}; Path=/; HttpOnly; SameSite=Lax"
 
 
-@app.teardown_appcontext
-def close_db(exc=None):
-    db = g.pop("db", None)
-    if db is not None:
-        db.close()
-
-
-@app.before_request
-def load_current_user():
-    user_id = session.get("user_id")
-    if user_id:
-        g.user = get_db().execute(
-            "SELECT id, full_name, email, phone, role FROM users WHERE id = ?",
-            (user_id,),
-        ).fetchone()
-    else:
-        g.user = None
-
-
-@app.context_processor
-def inject_helpers():
-    today = date.today()
-    return {
-        "current_user": g.user,
-        "default_trip_date": (today + timedelta(days=1)).isoformat(),
-        "default_start_time": "10:00",
-        "default_hours": 2,
-        "time_slots": [f"{h:02d}:00" for h in range(6, 24)],
-        "duration_choices": [1, 2, 3, 4, 6, 8, 12, 24],
-        "status_labels": {
-            "pending": "Ожидает оплаты",
-            "confirmed": "Подтверждён",
-            "in_progress": "В пути",
-            "completed": "Завершён",
-            "cancelled": "Отменён",
-            "available": "На линии",
-            "maintenance": "На ТО",
-        },
-        "method_labels": {
-            "card": "Банковская карта",
-            "sbp": "СБП",
-            "cash": "Наличные водителю",
-        },
-        "opt_category_labels": {
-            "child": "Детская безопасность",
-            "luggage": "Багаж и крыша",
-            "comfort": "Комфорт в салоне",
-            "winter": "Спорт и зима",
-        },
-    }
-
-
-@app.template_filter("rub")
-def format_rub(value):
+def read_session(cookie_header: str) -> dict:
+    if not cookie_header:
+        return {}
+    jar = cookies.SimpleCookie()
     try:
-        n = int(round(float(value or 0)))
-    except (ValueError, TypeError):
-        n = 0
-    return f"{n:,}".replace(",", " ") + " ₽"
-
-
-def login_required(view):
-    @wraps(view)
-    def wrapped(*args, **kwargs):
-        if g.user is None:
-            flash("Войдите в аккаунт, чтобы продолжить.", "warning")
-            return redirect(url_for("login", next=request.path))
-        return view(*args, **kwargs)
-    return wrapped
-
-
-def admin_required(view):
-    @wraps(view)
-    def wrapped(*args, **kwargs):
-        if g.user is None:
-            flash("Требуется вход диспетчера / администратора.", "warning")
-            return redirect(url_for("login", next=request.path))
-        if g.user["role"] != "admin":
-            flash("Доступ к этому разделу открыт только диспетчеру таксопарка.", "error")
-            return redirect(url_for("index"))
-        return view(*args, **kwargs)
-    return wrapped
-
-
-def _build_interval(trip_date, start_time, hours):
-    if not trip_date:
-        return None, None, None
+        jar.load(cookie_header)
+    except cookies.CookieError:
+        return {}
+    morsel = jar.get("taxi_sess")
+    if not morsel or "." not in morsel.value:
+        return {}
+    b64, sig = morsel.value.rsplit(".", 1)
+    expected = hmac.new(SECRET_KEY, b64.encode("ascii"), hashlib.sha256).hexdigest()
+    if not hmac.compare_digest(expected, sig):
+        return {}
     try:
-        d = date.fromisoformat(str(trip_date).strip())
-        hh_str, mm_str = (start_time or "10:00").strip().split(":")
-        t_start = datetime.combine(d, datetime.min.time()).replace(
-            hour=int(hh_str), minute=int(mm_str)
-        )
-    except (ValueError, AttributeError):
-        return None, None, "Некорректная дата или время подачи."
-
-    h_val = hours if hours is not None else 2
-    if h_val < 1 or h_val > 72:
-        return None, None, "Длительность поездки должна быть от 1 до 72 часов."
-
-    t_end = t_start + timedelta(hours=h_val)
-    return t_start.strftime("%Y-%m-%d %H:%M"), t_end.strftime("%Y-%m-%d %H:%M"), None
+        pad = "=" * (-len(b64) % 4)
+        return json.loads(base64.urlsafe_b64decode(b64 + pad).decode("utf-8"))
+    except Exception:
+        return {}
 
 
-@app.route("/")
-def index():
-    conn = get_db()
-    zones = queries.get_zones_with_stats(conn)
-    cars = queries.get_cars(conn)
-    economy_cars = [c for c in cars if c["car_class_id"] == 1][:1]
-    comfort_cars = [c for c in cars if c["car_class_id"] == 2][:2]
-    passenger_cars = economy_cars + comfort_cars
-    if len(passenger_cars) < 3:
-        passenger_cars = [c for c in cars if c["class_category"] == "passenger"][:3]
+class TaxiHandler(BaseHTTPRequestHandler):
+    def _send_html(self, html_text: str, status: int = 200, sess_data=None) -> None:
+        body = html_text.encode("utf-8")
+        self.send_response(status)
+        self.send_header("Content-Type", "text/html; charset=utf-8")
+        self.send_header("Content-Length", str(len(body)))
+        if sess_data is not None:
+            self.send_header("Set-Cookie", sign_session(sess_data))
+        self.end_headers()
+        if self.command != "HEAD":
+            self.wfile.write(body)
 
-    minivan_cars = [c for c in cars if c["car_class_id"] == 3][:2]
-    universal_cars = [c for c in cars if c["car_class_id"] == 4][:1]
-    transfer_cars = minivan_cars + universal_cars
+    def _send_json(self, payload: dict, status: int = 200) -> None:
+        body = json.dumps(payload, ensure_ascii=False).encode("utf-8")
+        self.send_response(status)
+        self.send_header("Content-Type", "application/json; charset=utf-8")
+        self.send_header("Content-Length", str(len(body)))
+        self.end_headers()
+        if self.command != "HEAD":
+            self.wfile.write(body)
 
-    options = queries.get_options_with_availability(conn)[:4]
-    services = queries.get_services(conn)[:4]
-    reviews = queries.get_recent_reviews(conn, limit=3)
+    def _redirect(self, location: str, sess_data=None) -> None:
+        self.send_response(302)
+        self.send_header("Location", location)
+        self.send_header("Content-Length", "0")
+        if sess_data is not None:
+            self.send_header("Set-Cookie", sign_session(sess_data))
+        self.end_headers()
 
-    summary = conn.execute(
-        """
-        SELECT
-            (SELECT COUNT(*) FROM cars WHERE status = 'available') AS available_cars,
-            (SELECT COUNT(*) FROM zones) AS zones_count,
-            (SELECT COUNT(*) FROM options) AS option_types,
-            COALESCE((SELECT ROUND(AVG(rating), 1) FROM reviews), 0) AS avg_rating
-        """
-    ).fetchone()
+    def _serve_static(self, rel_path: str) -> None:
+        safe = os.path.normpath(urllib.parse.unquote(rel_path)).lstrip("\\/")
+        if safe.startswith(".."):
+            self._send_html("Forbidden", status=403)
+            return
+        full = os.path.join(STATIC_DIR, safe)
+        if not os.path.isfile(full):
+            self._send_html("Not Found", status=404)
+            return
+        ctype, _ = mimetypes.guess_type(full)
+        if full.endswith(".svg"):
+            ctype = "image/svg+xml"
+        elif full.endswith(".css"):
+            ctype = "text/css; charset=utf-8"
+        with open(full, "rb") as f:
+            data = f.read()
+        self.send_response(200)
+        self.send_header("Content-Type", ctype or "application/octet-stream")
+        self.send_header("Content-Length", str(len(data)))
+        self.end_headers()
+        if self.command != "HEAD":
+            self.wfile.write(data)
 
-    weather_extra = None
-    if request.args.get("weather") == "1":
-        weather_extra = load_extra(road_weather)
+    def _read_form(self) -> dict:
+        length = int(self.headers.get("Content-Length") or 0)
+        raw = self.rfile.read(length).decode("utf-8", errors="replace") if length > 0 else ""
+        return {k: v[0] for k, v in urllib.parse.parse_qs(raw, keep_blank_values=True).items()}
 
-    return render_template(
-        "index.html",
-        zones=zones,
-        passenger_cars=passenger_cars,
-        transfer_cars=transfer_cars,
-        options=options,
-        services=services,
-        reviews=reviews,
-        summary=summary,
-        weather_extra=weather_extra,
-    )
+    def _get_context(self):
+        sess = read_session(self.headers.get("Cookie", ""))
+        flash = sess.pop("flash", None)
+        conn = db.get_connection()
+        user = None
+        if sess.get("uid"):
+            user = conn.execute(
+                "SELECT id, full_name, email, phone, role FROM users WHERE id = ?",
+                (sess["uid"],),
+            ).fetchone()
+        return conn, sess, user, flash
 
+    def do_HEAD(self):
+        self.do_GET()
 
-@app.route("/catalog")
-def catalog():
-    conn = get_db()
-    category = request.args.get("category", "").strip()
-    zone_id = request.args.get("zone_id", type=int)
-    car_class_id = request.args.get("car_class_id", type=int)
-    passengers = request.args.get("passengers", type=int)
-    trip_date = request.args.get("trip_date", "").strip()
-    start_time = request.args.get("start_time", "").strip() or "10:00"
-    hours = request.args.get("hours", type=int) or 2
-    feature_ids = [int(f) for f in request.args.getlist("feature") if f.isdigit()]
+    def do_GET(self):
+        parsed = urllib.parse.urlsplit(self.path)
+        path = parsed.path
+        qs = urllib.parse.parse_qs(parsed.query)
 
-    pickup_at, dropoff_at, date_error = _build_interval(trip_date, start_time, hours)
-    if date_error:
-        trip_date = ""
+        if path.startswith("/static/"):
+            self._serve_static(path[len("/static/") :])
+            return
 
-    cars = queries.get_cars(
-        conn,
-        category=category or None,
-        zone_id=zone_id,
-        car_class_id=car_class_id,
-        passengers=passengers,
-        feature_ids=feature_ids or None,
-        pickup_at=pickup_at,
-        dropoff_at=dropoff_at,
-    )
-
-    return render_template(
-        "catalog.html",
-        cars=cars,
-        zones=queries.get_zones_with_stats(conn),
-        car_classes=queries.get_car_classes(conn),
-        features=queries.get_features(conn),
-        selected={
-            "category": category,
-            "zone_id": zone_id,
-            "car_class_id": car_class_id,
-            "passengers": passengers,
-            "trip_date": trip_date,
-            "start_time": start_time,
-            "hours": hours,
-            "feature_ids": feature_ids,
-        },
-        date_error=date_error,
-    )
-
-
-@app.route("/car/<int:car_id>", methods=["GET", "POST"])
-def car_detail(car_id):
-    conn = get_db()
-    detail = queries.get_car_detail(conn, car_id)
-    if not detail:
-        flash("Автомобиль не найден.", "error")
-        return redirect(url_for("catalog"))
-
-    today = date.today()
-    trip_date = request.values.get("trip_date", "").strip() or (today + timedelta(days=1)).isoformat()
-    start_time = request.values.get("start_time", "").strip() or "10:00"
-    hours = request.values.get("hours", type=int) or 2
-
-    pickup_at, dropoff_at, interval_error = _build_interval(trip_date, start_time, hours)
-    if interval_error:
-        trip_date = (today + timedelta(days=1)).isoformat()
-        start_time = "10:00"
-        hours = 2
-        pickup_at, dropoff_at, _ = _build_interval(trip_date, start_time, hours)
-
-    options_list = queries.get_options_with_availability(conn, pickup_at, dropoff_at)
-    services_list = queries.get_services(conn)
-
-    if request.method == "POST":
-        if g.user is None:
-            flash("Войдите или зарегистрируйтесь, чтобы оформить заказ такси.", "warning")
-            return redirect(url_for("login", next=url_for("car_detail", car_id=car_id)))
-
-        passengers_count = request.form.get("passengers_count", type=int) or 1
-        pickup_address = request.form.get("pickup_address", "")
-        dropoff_address = request.form.get("dropoff_address", "")
-        notes = request.form.get("notes", "")
-
-        option_items = []
-        for opt in options_list:
-            qty = request.form.get(f"opt_{opt['id']}", type=int) or 0
-            if qty > 0:
-                option_items.append((opt["id"], qty))
-
-        service_items = []
-        for srv in services_list:
-            qty = request.form.get(f"srv_{srv['id']}", type=int) or 0
-            if qty > 0:
-                service_items.append((srv["id"], qty))
-
+        conn, sess, user, flash = self._get_context()
+        new_sess = sess if flash is not None else None
         try:
-            order_id = queries.create_order(
-                conn=conn,
-                user_id=g.user["id"],
-                car_id=car_id,
-                pickup_at=pickup_at,
-                dropoff_at=dropoff_at,
-                pickup_address=pickup_address,
-                dropoff_address=dropoff_address,
-                passengers_count=passengers_count,
-                notes=notes,
-                option_items=option_items,
-                service_items=service_items,
-            )
-            flash(f"Заказ №{order_id} оформлен. Итоговая стоимость рассчитана базой данных.", "success")
-            return redirect(url_for("cabinet"))
-        except (sqlite3.IntegrityError, ValueError) as exc:
-            flash(str(exc), "error")
-
-    weather_extra = None
-    if request.args.get("weather") == "1":
-        weather_extra = load_extra(road_weather, trip_date)
-
-    return render_template(
-        "car_detail.html",
-        car=detail["car"],
-        features=detail["features"],
-        booked_slots=detail["booked_slots"],
-        reviews=detail["reviews"],
-        options_list=options_list,
-        services_list=services_list,
-        trip_date=trip_date,
-        start_time=start_time,
-        hours=hours,
-        weather_extra=weather_extra,
-    )
-
-
-@app.route("/options")
-def options_page():
-    conn = get_db()
-    options_list = queries.get_options_with_availability(conn)
-    services_list = queries.get_services(conn)
-    return render_template(
-        "options.html",
-        options_list=options_list,
-        services_list=services_list,
-    )
-
-
-@app.route("/register", methods=["GET", "POST"])
-def register():
-    if g.user:
-        return redirect(url_for("cabinet"))
-    if request.method == "POST":
-        full_name = request.form.get("full_name", "").strip()
-        email = request.form.get("email", "").strip().lower()
-        phone = request.form.get("phone", "").strip()
-        password = request.form.get("password", "")
-
-        if len(full_name) < 2 or "@" not in email or len(password) < 4:
-            flash("Заполните имя, корректный email и пароль не короче 4 символов.", "error")
-        else:
-            conn = get_db()
-            try:
-                cur = conn.execute(
-                    "INSERT INTO users (full_name, email, phone, password_hash, role) VALUES (?, ?, ?, ?, 'client')",
-                    (full_name, email, phone or "+7 (900) 000-00-00", generate_password_hash(password)),
+            if path == "/":
+                car_id = int(qs["car_id"][0]) if "car_id" in qs and qs["car_id"][0].isdigit() else None
+                html_page = views.home_page(
+                    tariffs=db.get_tariffs(conn),
+                    free_cars=db.get_cars(conn, only_free=True),
+                    reviews=db.get_recent_reviews(conn),
+                    stats=db.get_admin_stats(conn),
+                    user=user,
+                    selected_car_id=car_id,
+                    flash=flash,
                 )
-                conn.commit()
-                session["user_id"] = cur.lastrowid
-                flash("Профиль создан. Теперь можно заказывать автомобили и трансферы.", "success")
-                return redirect(url_for("cabinet"))
-            except sqlite3.IntegrityError:
-                flash("Пользователь с таким email уже зарегистрирован.", "error")
-    return render_template("auth.html", mode="register")
-
-
-@app.route("/login", methods=["GET", "POST"])
-def login():
-    if g.user:
-        return redirect(url_for("admin_dashboard") if g.user["role"] == "admin" else url_for("cabinet"))
-    if request.method == "POST":
-        email = request.form.get("email", "").strip().lower()
-        password = request.form.get("password", "")
-        user = get_db().execute("SELECT * FROM users WHERE email = ?", (email,)).fetchone()
-        if user and check_password_hash(user["password_hash"], password):
-            session["user_id"] = user["id"]
-            next_url = request.args.get("next")
-            if next_url and next_url.startswith("/"):
-                return redirect(next_url)
-            return redirect(url_for("admin_dashboard") if user["role"] == "admin" else url_for("cabinet"))
-        flash("Неверный email или пароль.", "error")
-    return render_template("auth.html", mode="login")
-
-
-@app.route("/logout", methods=["POST"])
-def logout():
-    session.clear()
-    flash("Вы вышли из аккаунта.", "info")
-    return redirect(url_for("index"))
-
-
-@app.route("/cabinet")
-@login_required
-def cabinet():
-    conn = get_db()
-    orders = queries.get_user_orders(conn, g.user["id"])
-    return render_template("cabinet.html", orders=orders)
-
-
-@app.route("/order/<int:order_id>/pay", methods=["POST"])
-@login_required
-def pay_order(order_id):
-    conn = get_db()
-    order = conn.execute("SELECT * FROM v_order_details WHERE id = ?", (order_id,)).fetchone()
-    if not order or (order["user_id"] != g.user["id"] and g.user["role"] != "admin"):
-        flash("Заказ не найден.", "error")
-        return redirect(url_for("cabinet"))
-
-    method = request.form.get("method", "sbp")
-    amount = request.form.get("amount", type=int) or order["balance_due"]
-    try:
-        queries.add_payment(conn, order_id, amount, method)
-        flash(f"Платёж на {format_rub(amount)} проведён.", "success")
-    except ValueError as exc:
-        flash(str(exc), "error")
-    return redirect(request.referrer or url_for("cabinet"))
-
-
-@app.route("/order/<int:order_id>/cancel", methods=["POST"])
-@login_required
-def cancel_order(order_id):
-    conn = get_db()
-    order = conn.execute("SELECT id, user_id, status FROM orders WHERE id = ?", (order_id,)).fetchone()
-    if not order or (order["user_id"] != g.user["id"] and g.user["role"] != "admin"):
-        flash("Заказ не найден.", "error")
-        return redirect(url_for("cabinet"))
-    if order["status"] in ("completed", "cancelled"):
-        flash("Этот заказ уже нельзя отменить.", "warning")
-    else:
-        conn.execute("UPDATE orders SET status = 'cancelled' WHERE id = ?", (order_id,))
-        conn.commit()
-        flash(f"Заказ №{order_id} отменён.", "info")
-    return redirect(request.referrer or url_for("cabinet"))
-
-
-@app.route("/order/<int:order_id>/review", methods=["POST"])
-@login_required
-def submit_review(order_id):
-    conn = get_db()
-    rating = request.form.get("rating", type=int) or 5
-    comment = request.form.get("comment", "")
-    try:
-        queries.add_review(conn, order_id, g.user["id"], rating, comment)
-        flash("Отзыв о поездке опубликован.", "success")
-    except (sqlite3.IntegrityError, ValueError) as exc:
-        flash(str(exc), "error")
-    return redirect(url_for("cabinet"))
-
-
-@app.route("/admin")
-@admin_required
-def admin_dashboard():
-    conn = get_db()
-    analytics = queries.get_admin_analytics(conn)
-    status_filter = request.args.get("status", "").strip()
-    orders = queries.get_all_orders(conn, status_filter or None)
-    return render_template(
-        "admin/dashboard.html",
-        active_tab="overview",
-        analytics=analytics,
-        orders=orders,
-        status_filter=status_filter,
-    )
-
-
-@app.route("/admin/orders/<int:order_id>/status", methods=["POST"])
-@admin_required
-def admin_order_status(order_id):
-    new_status = request.form.get("status", "")
-    if new_status not in ("pending", "confirmed", "in_progress", "completed", "cancelled"):
-        flash("Недопустимый статус.", "error")
-        return redirect(url_for("admin_dashboard"))
-    conn = get_db()
-    try:
-        conn.execute("UPDATE orders SET status = ? WHERE id = ?", (new_status, order_id))
-        conn.commit()
-        flash(f"Статус заказа №{order_id} обновлён.", "success")
-    except sqlite3.IntegrityError as exc:
-        flash(str(exc), "error")
-    return redirect(url_for("admin_dashboard"))
-
-
-@app.route("/admin/cars", methods=["GET", "POST"])
-@admin_required
-def admin_cars():
-    conn = get_db()
-    if request.method == "POST":
-        action = request.form.get("action", "create")
-        if action == "toggle_status":
-            car_id = request.form.get("car_id", type=int)
-            car = conn.execute("SELECT status FROM cars WHERE id = ?", (car_id,)).fetchone()
-            if car:
-                next_status = "maintenance" if car["status"] == "available" else "available"
-                conn.execute("UPDATE cars SET status = ? WHERE id = ?", (next_status, car_id))
-                conn.commit()
-                flash("Статус автомобиля обновлён.", "success")
-        elif action == "create":
-            code = request.form.get("code", "").strip().upper()
-            title = request.form.get("title", "").strip()
-            plate_number = request.form.get("plate_number", "").strip().upper()
-            zone_id = request.form.get("zone_id", type=int)
-            car_class_id = request.form.get("car_class_id", type=int)
-            capacity = request.form.get("capacity", type=int) or 4
-            trunk_liters = request.form.get("trunk_liters", type=int) or 480
-            price_per_hour = request.form.get("price_per_hour", type=int) or 750
-            description = request.form.get("description", "").strip()
-            feature_ids = [int(f) for f in request.form.getlist("features") if f.isdigit()]
-            try:
-                cur = conn.execute(
-                    """
-                    INSERT INTO cars (code, title, plate_number, zone_id, car_class_id, capacity, trunk_liters, price_per_hour, status, description)
-                    VALUES (?, ?, ?, ?, ?, ?, ?, ?, 'available', ?)
-                    """,
-                    (code, title, plate_number, zone_id, car_class_id, capacity, trunk_liters, price_per_hour, description),
+                self._send_html(html_page, sess_data=new_sess)
+            elif path == "/cars":
+                tid = int(qs["tariff"][0]) if "tariff" in qs and qs["tariff"][0].isdigit() else None
+                html_page = views.cars_page(
+                    cars=db.get_cars(conn, tariff_id=tid),
+                    tariffs=db.get_tariffs(conn),
+                    selected_tariff=tid,
+                    user=user,
+                    flash=flash,
                 )
-                car_id = cur.lastrowid
-                for feat_id in feature_ids:
-                    conn.execute(
-                        "INSERT INTO car_features (car_id, feature_id) VALUES (?, ?)",
-                        (car_id, feat_id),
+                self._send_html(html_page, sess_data=new_sess)
+            elif path == "/login":
+                if user:
+                    self._redirect("/admin" if user["role"] == "admin" else "/cabinet")
+                    return
+                self._send_html(views.auth_page("login", flash=flash), sess_data=new_sess)
+            elif path == "/register":
+                if user:
+                    self._redirect("/cabinet")
+                    return
+                self._send_html(views.auth_page("register", flash=flash), sess_data=new_sess)
+            elif path == "/cabinet":
+                if not user:
+                    sess["flash"] = ("err", "Войдите в аккаунт, чтобы увидеть заказы.")
+                    self._redirect("/login", sess_data=sess)
+                    return
+                orders = db.get_user_orders(conn, user["id"])
+                self._send_html(views.cabinet_page(orders, user, flash=flash), sess_data=new_sess)
+            elif path == "/admin":
+                if not user:
+                    sess["flash"] = ("err", "Войдите под аккаунтом диспетчера (Ромы).")
+                    self._redirect("/login", sess_data=sess)
+                    return
+                if user["role"] != "admin":
+                    sess["flash"] = ("err", "Доступ только для диспетчера (Ромы).")
+                    self._redirect("/cabinet", sess_data=sess)
+                    return
+                html_page = views.admin_page(
+                    stats=db.get_admin_stats(conn),
+                    orders=db.get_all_orders(conn),
+                    cars=db.get_cars(conn),
+                    tariffs=db.get_tariffs(conn),
+                    user=user,
+                    flash=flash,
+                )
+                self._send_html(html_page, sess_data=new_sess)
+            elif path == "/api/cars":
+                cars = [dict(c) for c in db.get_cars(conn)]
+                self._send_json({"count": len(cars), "cars": cars})
+            elif path == "/api/tariffs":
+                tariffs = [dict(t) for t in db.get_tariffs(conn)]
+                self._send_json({"count": len(tariffs), "tariffs": tariffs})
+            else:
+                self._send_html("Страница не найдена", status=404)
+        finally:
+            conn.close()
+
+    def do_POST(self):
+        path = urllib.parse.urlsplit(self.path).path
+        form = self._read_form()
+        conn, sess, user, _ = self._get_context()
+        try:
+            if path == "/login":
+                email = form.get("email", "").strip().lower()
+                pw = form.get("password", "")
+                row = conn.execute("SELECT * FROM users WHERE email = ?", (email,)).fetchone()
+                if row and db.verify_password(row["password_hash"], pw):
+                    sess["uid"] = row["id"]
+                    self._redirect("/admin" if row["role"] == "admin" else "/cabinet", sess_data=sess)
+                else:
+                    sess["flash"] = ("err", "Неверный email или пароль.")
+                    self._redirect("/login", sess_data=sess)
+
+            elif path == "/register":
+                name = form.get("full_name", "").strip()
+                email = form.get("email", "").strip().lower()
+                phone = form.get("phone", "").strip() or "+7 (900) 000-00-00"
+                pw = form.get("password", "")
+                if len(name) < 2 or "@" not in email or len(pw) < 4:
+                    sess["flash"] = ("err", "Заполните имя, email и пароль (от 4 символов).")
+                    self._redirect("/register", sess_data=sess)
+                else:
+                    try:
+                        cur = conn.execute(
+                            "INSERT INTO users (full_name, email, phone, password_hash, role) VALUES (?, ?, ?, ?, 'client')",
+                            (name, email, phone, db.hash_password(pw)),
+                        )
+                        conn.commit()
+                        sess["uid"] = cur.lastrowid
+                        sess["flash"] = ("ok", "Регистрация прошла успешно.")
+                        self._redirect("/cabinet", sess_data=sess)
+                    except sqlite3.IntegrityError:
+                        sess["flash"] = ("err", "Этот email уже зарегистрирован.")
+                        self._redirect("/register", sess_data=sess)
+
+            elif path == "/logout":
+                self._redirect("/", sess_data={})
+
+            elif path == "/order":
+                if not user:
+                    sess["flash"] = ("err", "Войдите в аккаунт для оформления заказа.")
+                    self._redirect("/login", sess_data=sess)
+                    return
+                try:
+                    oid = db.create_order(
+                        conn=conn,
+                        user_id=user["id"],
+                        car_id=int(form.get("car_id", "0")),
+                        from_address=form.get("from_address", ""),
+                        to_address=form.get("to_address", ""),
+                        distance_km=int(form.get("distance_km", "1")),
+                        passengers=int(form.get("passengers", "1")),
+                        payment_method=form.get("payment_method", "card"),
+                        comment=form.get("comment", ""),
                     )
-                conn.commit()
-                flash(f"Автомобиль {code} ({plate_number}) добавлен в парк.", "success")
-            except sqlite3.IntegrityError as exc:
-                conn.rollback()
-                flash(f"Ошибка при добавлении автомобиля: {exc}", "error")
-        return redirect(url_for("admin_cars"))
+                    sess["flash"] = ("ok", f"Заказ №{oid} успешно создан!")
+                    self._redirect("/cabinet", sess_data=sess)
+                except (sqlite3.IntegrityError, ValueError) as exc:
+                    sess["flash"] = ("err", str(exc))
+                    self._redirect("/", sess_data=sess)
 
-    cars = queries.get_cars(conn, include_maintenance=True)
-    return render_template(
-        "admin/cars.html",
-        active_tab="cars",
-        cars=cars,
-        zones=queries.get_zones_with_stats(conn),
-        car_classes=queries.get_car_classes(conn),
-        features=queries.get_features(conn),
-    )
+            elif path == "/cabinet/cancel":
+                if user:
+                    oid = int(form.get("order_id", "0"))
+                    conn.execute("UPDATE orders SET status = 'cancelled' WHERE id = ? AND user_id = ? AND status = 'new'", (oid, user["id"]))
+                    conn.commit()
+                    sess["flash"] = ("ok", f"Заказ №{oid} отменён.")
+                self._redirect("/cabinet", sess_data=sess)
 
+            elif path == "/cabinet/review":
+                if user:
+                    oid = int(form.get("order_id", "0"))
+                    rating = int(form.get("rating", "5"))
+                    comment = form.get("comment", "").strip()
+                    order = conn.execute("SELECT id FROM orders WHERE id = ? AND user_id = ? AND status = 'completed'", (oid, user["id"])).fetchone()
+                    if order and len(comment) >= 4:
+                        try:
+                            conn.execute("INSERT INTO reviews (order_id, user_id, rating, comment) VALUES (?, ?, ?, ?)", (oid, user["id"], rating, comment))
+                            conn.commit()
+                            sess["flash"] = ("ok", "Спасибо за отзыв!")
+                        except sqlite3.IntegrityError:
+                            sess["flash"] = ("err", "Отзыв уже добавлен.")
+                self._redirect("/cabinet", sess_data=sess)
 
-@app.route("/admin/inventory", methods=["GET", "POST"])
-@admin_required
-def admin_inventory():
-    conn = get_db()
-    if request.method == "POST":
-        kind = request.form.get("kind")
-        if kind == "option_update":
-            opt_id = request.form.get("id", type=int)
-            price = request.form.get("price_per_hour", type=int)
-            stock = request.form.get("total_stock", type=int)
-            if opt_id and price and price > 0 and stock is not None and stock >= 0:
-                conn.execute(
-                    "UPDATE options SET price_per_hour = ?, total_stock = ? WHERE id = ?",
-                    (price, stock, opt_id),
-                )
-                conn.commit()
-                flash("Параметры доп. оснащения обновлены.", "success")
-        elif kind == "service_update":
-            srv_id = request.form.get("id", type=int)
-            price = request.form.get("price", type=int)
-            if srv_id and price and price > 0:
-                conn.execute("UPDATE services SET price = ? WHERE id = ?", (price, srv_id))
-                conn.commit()
-                flash("Тариф услуги обновлён.", "success")
-        return redirect(url_for("admin_inventory"))
+            elif path == "/admin/order_status" and user and user["role"] == "admin":
+                oid = int(form.get("order_id", "0"))
+                st = form.get("status", "new")
+                if st in ("new", "in_progress", "completed", "cancelled"):
+                    conn.execute("UPDATE orders SET status = ? WHERE id = ?", (st, oid))
+                    conn.commit()
+                    sess["flash"] = ("ok", f"Статус заказа №{oid} обновлён.")
+                self._redirect("/admin", sess_data=sess)
 
-    option_stats = conn.execute("SELECT * FROM v_option_usage ORDER BY category, name").fetchall()
-    services = queries.get_services(conn)
-    return render_template(
-        "admin/inventory.html",
-        active_tab="inventory",
-        option_stats=option_stats,
-        services=services,
-    )
+            elif path == "/admin/car_status" and user and user["role"] == "admin":
+                cid = int(form.get("car_id", "0"))
+                st = form.get("status", "free")
+                if st in ("free", "busy", "repair"):
+                    conn.execute("UPDATE cars SET status = ? WHERE id = ?", (st, cid))
+                    conn.commit()
+                    sess["flash"] = ("ok", "Статус автомобиля обновлён.")
+                self._redirect("/admin", sess_data=sess)
 
+            elif path == "/admin/car_add" and user and user["role"] == "admin":
+                try:
+                    tid = int(form.get("tariff_id") or 1)
+                    brand = form.get("brand_model", "").strip()
+                    plate = form.get("plate_number", "").strip().upper()
+                    driver = form.get("driver_name", "").strip()
+                    seats = int(form.get("seats") or 4)
+                    if len(brand) < 2 or len(plate) < 4 or len(driver) < 2:
+                        raise ValueError("Заполните марку, госномер и имя водителя.")
+                    img_map = {1: "static/car-economy.svg", 2: "static/car-comfort.svg", 3: "static/car-business.svg", 4: "static/car-minivan.svg"}
+                    conn.execute(
+                        "INSERT INTO cars (tariff_id, brand_model, plate_number, driver_name, seats, status, image_path) VALUES (?, ?, ?, ?, ?, 'free', ?)",
+                        (tid, brand, plate, driver, seats, img_map.get(tid, "static/car-economy.svg")),
+                    )
+                    conn.commit()
+                    sess["flash"] = ("ok", "Автомобиль добавлен в базу.")
+                except (sqlite3.IntegrityError, ValueError) as exc:
+                    sess["flash"] = ("err", f"Ошибка: {exc}")
+                self._redirect("/admin", sess_data=sess)
 
-@app.route("/admin/database")
-@admin_required
-def admin_database():
-    conn = get_db()
-    schema_info = queries.get_schema_overview(conn)
-    return render_template(
-        "admin/database.html",
-        active_tab="database",
-        schema_info=schema_info,
-    )
+            else:
+                self._send_html("Not Found", status=404)
+        finally:
+            conn.close()
 
-
-@app.route("/api/zones")
-def api_zones():
-    conn = get_db()
-    zones = [dict(z) for z in queries.get_zones_with_stats(conn)]
-    return jsonify({"count": len(zones), "zones": zones})
-
-
-@app.route("/api/cars")
-def api_cars():
-    conn = get_db()
-    category = request.args.get("category", "").strip()
-    zone_id = request.args.get("zone_id", type=int)
-    car_class_id = request.args.get("car_class_id", type=int)
-    passengers = request.args.get("passengers", type=int)
-    trip_date = request.args.get("trip_date", "").strip()
-    start_time = request.args.get("start_time", "").strip() or "10:00"
-    hours = request.args.get("hours", type=int) or 2
-
-    pickup_at, dropoff_at, err = _build_interval(trip_date, start_time, hours)
-    if err:
-        return jsonify({"error": err}), 400
-
-    rows = queries.get_cars(
-        conn,
-        category=category or None,
-        zone_id=zone_id,
-        car_class_id=car_class_id,
-        passengers=passengers,
-        pickup_at=pickup_at,
-        dropoff_at=dropoff_at,
-    )
-    cars = [dict(c) for c in rows]
-    return jsonify({"count": len(cars), "cars": cars})
+    def log_message(self, fmt, *args):
+        print(f"{self.address_string()} - [{self.log_date_time_string()}] {fmt % args}")
 
 
-@app.route("/api/cars/<int:car_id>")
-def api_car_detail(car_id):
-    conn = get_db()
-    detail = queries.get_car_detail(conn, car_id)
-    if not detail:
-        return jsonify({"error": "Автомобиль не найден."}), 404
-    return jsonify(
-        {
-            "car": dict(detail["car"]),
-            "features": [dict(f) for f in detail["features"]],
-            "booked_slots": [dict(b) for b in detail["booked_slots"]],
-            "reviews": [dict(r) for r in detail["reviews"]],
-        }
-    )
-
-
-@app.route("/api/weather")
-def api_weather():
-    trip_date = request.args.get("trip_date", "").strip() or None
-    result = load_extra(road_weather, trip_date)
-    status_code = 503 if result.get("error") else 200
-    return jsonify(result), status_code
+def run_server(host: str = "127.0.0.1", port: int = 5000) -> None:
+    db.init_db(reset=False)
+    server = ThreadingHTTPServer((host, port), TaxiHandler)
+    print(f"Сервер «Рома Такси» запущен: http://{host}:{port}")
+    try:
+        server.serve_forever()
+    except KeyboardInterrupt:
+        pass
+    finally:
+        server.server_close()
 
 
 if __name__ == "__main__":
-    app.run(debug=True, host="127.0.0.1", port=5000)
+    run_server()
