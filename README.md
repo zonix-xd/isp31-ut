@@ -47,10 +47,8 @@ isp31-ut/
 ├── requirements.txt        # Внешние пакеты не требуются
 ├── staruml-diagram.svg     # UML-диаграмма вариантов использования
 ├── er-diagram.svg          # ER-диаграмма базы данных (5 таблиц)
-├── roma-taxi.mdj           # Исходник моделей в StarUML
 ├── opisanie.docx           # Подробное словесное описание проекта (Word)
 ├── presentation.pdf        # Простая презентация проекта (PDF)
-├── screenshots/            # Скриншоты интерфейса
 └── static/                 # Таблица стилей style.css и 4 SVG-иллюстрации машин
 ```
 
@@ -58,7 +56,7 @@ isp31-ut/
 
 ## База данных (SQLite, 3НФ)
 
-Схема [`schema.sql`](schema.sql) состоит из 5 нормализованных таблиц и 1 триггера:
+Схема `schema.sql` состоит из 5 нормализованных таблиц и 1 триггера:
 
 1. **`users`** — пользователи (`id`, `full_name`, `email`, `phone`, `password_hash`, `role`, `created_at`).
 2. **`tariffs`** — тарифы поездок (`id`, `name`, `base_price`, `price_per_km`, `description`).
@@ -68,17 +66,14 @@ isp31-ut/
 
 Триггер **`trg_orders_check_car`** срабатывает перед вставкой в `orders`: не позволяет оформить заказ на автомобиль в статусе `repair` («На ТО») и проверяет, чтобы число пассажиров не превышало количество мест в салоне.
 
-### UML и ER-диаграммы
-
-- **UML-диаграмма вариантов использования:** [`staruml-diagram.svg`](staruml-diagram.svg)
-- **ER-диаграмма базы данных:** [`er-diagram.svg`](er-diagram.svg)
-- **Модель для StarUML:** [`roma-taxi.mdj`](roma-taxi.mdj)
-
 ---
 
-## Скриншоты
+## UML и ER-диаграммы
 
-- **Главная и форма заказа:** [`screenshots/01-home.png`](screenshots/01-home.png)
-- **Автопарк с фильтрацией:** [`screenshots/02-cars.png`](screenshots/02-cars.png)
-- **Личный кабинет пассажира:** [`screenshots/03-cabinet.png`](screenshots/03-cabinet.png)
-- **Диспетчерская панель:** [`screenshots/04-admin.png`](screenshots/04-admin.png)
+### UML-диаграмма вариантов использования
+
+![UML-диаграмма вариантов использования](staruml-diagram.svg)
+
+### ER-диаграмма базы данных
+
+![ER-диаграмма базы данных](er-diagram.svg)
